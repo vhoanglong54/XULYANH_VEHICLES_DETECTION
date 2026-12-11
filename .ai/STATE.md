@@ -23,3 +23,9 @@ Vehicle-10 do người dùng chuẩn bị: 36.006 ảnh nguồn, 20.756 ứng vi
 ## Kiểm tra cuối giai đoạn
 
 Đã kiểm trực tiếp: PR #20/#21/#22/#23 đều có python-checks success trên head 3288f9c/b7e5d4c/dabd3c4/fd06869. Bốn worktree sạch, đã push. Cả bảy Issue TV2/TV3 đúng assignee; các bình luận bàn giao hiện hành đã sửa theo quy trình chỉ người dùng duyệt. PR #20/#21 không còn review request bắt buộc; #22/#23 vẫn draft vì thiếu dữ liệu thật. Checkpoint cuối chỉ cập nhật tài liệu trạng thái, không đổi mã.
+
+## Rà soát logic và yêu cầu lần cuối
+
+Ngày 2026-12-11 đọc trực tiếp ba trang PDF và detai.txt: pipeline classification bốn lớp và backlog bao phủ phần mã yêu cầu; mô hình huấn luyện, so sánh, đánh giá, demo và báo cáo khoa học vẫn chưa hoàn tất. docs/REQUIREMENTS_CHECK.md có ma trận yêu cầu/bằng chứng/việc thiếu và nguồn chính thức; docs/TV1_CODE_MAP.md chỉ vị trí mã theo branch/worktree. Đã lưu cách giao Issue cụ thể trong AGENTS.md và thêm trường đầu vào/cách bắt đầu, bàn giao vào mẫu Issue, không thêm vòng duyệt.
+
+Rà mã tái hiện rồi sửa: audit không còn báo thành công khi không có ứng viên, từ chối path alias có thể đếm ảnh hai lần và xử lý path dấu chấm bằng lỗi rõ ràng; validator manifest đối chiếu tỉ lệ thực tế với số ảnh. Nhánh kiểm định có 10 test đạt, chính sách nhãn 13 test đạt, nhánh manifest tổng hợp 40 test đạt. Đã kiểm 20.756 path metadata thật là canonical, không quét lại pixel khi thay đổi không ảnh hưởng ảnh hợp lệ. Kiểm 11 Issue có phụ thuộc hợp lệ, không vòng; mẫu Issue YAML và link nội bộ đạt. Các thay đổi được commit/push qua bốn PR hiện hữu; xác minh CI trên head cuối qua GitHub trước khi báo hoàn tất.
