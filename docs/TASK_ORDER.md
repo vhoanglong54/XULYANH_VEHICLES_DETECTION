@@ -4,13 +4,13 @@ Tên `Bước 01` đến `Bước 11` là thứ tự của backlog mã. Số `#`
 
 Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt090706`); TV3 là Thư (`UThuu`). Gán Issue bằng trường **Assignees**. Người dùng duyệt PR; chỉ mời góp ý kỹ thuật khi cần. Bàn giao gồm đầu ra, lệnh chạy/test và phần còn chờ trong chính Issue/PR; nhắc đúng tài khoản khi cần người đó hành động.
 
-| Bước và tên việc | Issue | Phụ trách | Chờ bước |
+| Bước và tên việc | Issue | Phụ trách | Đầu vào để hoàn tất |
 | --- | --- | --- | --- |
 | 01 — Kiểm kê nguồn và kiểm định ảnh Vehicle-10 | [#3](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/3) | TV1 | — |
-| 02 — Rà ảnh trùng, gần trùng và nhãn nghi vấn | [#4](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/4) | TV2 | 01 |
+| 02 — Rà ảnh trùng, gần trùng và nhãn nghi vấn | [#4](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/4) | TV2 | 01 đã bàn giao trên branch; làm ngay |
 | 03 — Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng | [#5](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/5) | TV1 | 02 |
 | 04 — Tạo manifest sạch và chia train/validation/test | [#6](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/6) | TV1 | 01, 02, 03 |
-| 05 — Chốt hợp đồng dự đoán chung cho Model và App | [#11](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/11) | TV3 | 03 |
+| 05 — Chốt hợp đồng dự đoán chung cho Model và App | [#11](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/11) | TV3 | 03 để chốt mapping; viết hợp đồng/mock ngay |
 | 06 — Xây loader, resize, normalize và augmentation | [#7](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/7) | TV2 | 04 |
 | 07 — Xây giao diện chọn ảnh và xem dự đoán | [#12](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/12) | TV3 | 05 |
 | 08 — Huấn luyện mô hình đầu tiên và viết suy luận | [#8](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/8) | TV1 | 05, 06 |
@@ -21,3 +21,5 @@ Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt0907
 [Hạ tầng [TV1]: Dọn repo mã nguồn để nhóm cùng phát triển](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/19) là việc riêng để chuẩn bị môi trường cộng tác. Issue GitHub `#2` cũ đã bị xóa; **Bước 02** là Issue `#4` của TV2.
 
 Quân bắt đầu Bước 02 từ nhánh kiểm định ảnh đã push; Thư chuẩn bị Bước 05 (hợp đồng/mock), sau đó phát triển giao diện theo mock. Dùng nhánh phụ thuộc để chuẩn bị song song, ghi base branch trong PR và đồng bộ về main trước merge; dữ liệu thật/split cuối vẫn chờ kết quả rà.
+
+GitHub **Blocked by** biểu diễn chặn thực tế của công việc. Không dùng nó chỉ để ghi thứ tự tham khảo nếu thành viên đã có đầu vào hoặc có thể bắt đầu phần được giao bằng mock. Bước 02 và Bước 05 đã bỏ quan hệ chặn lúc bắt đầu, gắn `status:ready`; các điều kiện chốt cuối vẫn ghi rõ trong Issue và bảng này. Bước 06/09/10/11 vẫn cần manifest/model/kết quả thật để hoàn tất; có thể chuẩn bị fixture trước nhưng chưa coi là kết quả chạy thật.

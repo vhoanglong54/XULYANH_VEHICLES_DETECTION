@@ -9,3 +9,5 @@ TV1 đã push PR hạ tầng #20, kiểm định ảnh #21, chính sách nhãn n
 Khi tiếp tục: kiểm head/CI trước; merge PR hạ tầng rồi kiểm định ảnh khi người dùng duyệt, đồng bộ các branch con với main nếu cần. Nhận bảng Quân, chốt chính sách cùng người dùng, chạy manifest thật và bàn giao cho loader. Không tải lại dataset hoặc sửa nguồn.
 
 Lần rà mới nhất đã thêm docs/REQUIREMENTS_CHECK.md và docs/TV1_CODE_MAP.md; audit sửa scope rỗng/path alias, manifest kiểm thêm actual_ratios. Test nhánh kiểm định 10, nhãn 13, manifest tổng hợp 40 đều đạt. Xem section rà soát trong STATE; quy tắc giao Issue chi tiết đã được lưu trong AGENTS/mẫu Issue.
+
+Readiness GitHub: Bước 02 của Quân và Bước 05 của Thư đã bỏ Blocked by và gắn status:ready; điều kiện hoàn tất dữ liệu/mapping vẫn trong body. Đừng thêm lại quan hệ chặn chỉ vì Issue đầu vào chưa đóng nếu nhánh/mã đã sẵn sàng để bắt đầu.
