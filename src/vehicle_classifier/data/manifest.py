@@ -195,7 +195,7 @@ def assign_splits(rows: list[dict], ratios: tuple[float, ...], seed: int) -> lis
             def cost(split: str) -> float:
                 return sum(((counts[split][name] + amount - targets[split][name]) ** 2
                             - (counts[split][name] - targets[split][name]) ** 2)
-                           / targets[split][name] for name, amount in vector.items())
+                           / targets[split][name] for name, amount in sorted(vector.items()))
             split = min(allowed, key=cost)
             allocation[group] = split
             counts[split].update(vector)
@@ -268,6 +268,9 @@ def validate_manifest(root: Path, directory: Path) -> dict:
         raise ValueError("Locked manifest checksum changed")
     rows = read_csv(manifest, MANIFEST_FIELDS)
     counts = validate_rows(root, rows)
+    actual_ratios = {split: sum(counts[split].values()) / len(rows) for split in SPLITS}
+    if summary["actual_ratios"] != actual_ratios:
+        raise ValueError("Reported actual split ratios do not match manifest")
     test_content = csv_bytes([row for row in rows if row["split"] == "test"], MANIFEST_FIELDS)
     if (summary["schema_version"] != 1 or counts != summary["class_counts"]
             or len(rows) != summary["accepted"]

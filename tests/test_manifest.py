@@ -166,6 +166,18 @@ def test_locked_manifest_and_existing_output_are_protected(tmp_path):
         build_manifest(root, inventory, root / "results")
 
 
+def test_validator_checks_reported_actual_ratios(tmp_path):
+    root, inventory, _ = fixture(tmp_path)
+    out = tmp_path / "out"
+    build_manifest(root, inventory, out)
+    summary_path = out / "summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary["actual_ratios"] = {"train": 0.98, "validation": 0.01, "test": 0.01}
+    summary_path.write_text(json.dumps(summary), encoding="utf-8")
+    with pytest.raises(ValueError, match="ratios"):
+        validate_manifest(root, out)
+
+
 def test_validator_detects_byte_leakage_even_if_group_id_is_changed(tmp_path):
     root, inventory, rows = fixture(tmp_path)
     (root / rows[1]["path"]).write_bytes((root / rows[0]["path"]).read_bytes())
