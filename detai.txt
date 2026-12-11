@@ -1,0 +1,8 @@
+20. Ứng dụng nhận dạng phương tiện giao thông (Vehicle Type Recognition)
+Mô tả: Phân loại phương tiện trong ảnh: xe máy, ô tô, xe tải, xe buýt.
+Nhiệm vụ: Recognition (Classification).
+Dataset:
+● 🔗 Vehicle Images Dataset
+https://www.kaggle.com/datasets/sshikamaru/car-object-detection
+Ứng dụng gợi ý: Ứng dụng web hiển thị ảnh + loại phương tiện.
+Mở rộng: Kết hợp đếm số lượng từng loại xe trong khung hình.

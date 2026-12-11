@@ -1,0 +1,43 @@
+# Dữ liệu tải về và repository nguồn bên thứ ba
+/Vehicle-10/
+/vehicle-10.zip
+/archive/
+/archive.zip
+
+# Cấu hình chỉ áp dụng trên máy cá nhân
+/configs/data.local.toml
+.env
+.env.*
+!.env.example
+
+# Ảnh gốc và dữ liệu trung gian lớn
+/data/raw/*
+!/data/raw/README.md
+/data/interim/*
+!/data/interim/README.md
+/data/processed/images/
+
+# Kết quả có thể tạo lại và trọng số mô hình
+/runs/*
+!/runs/README.md
+/models/*
+!/models/README.md
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Python, công cụ và hệ điều hành
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

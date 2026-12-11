@@ -1,0 +1,12 @@
+# Đường dẫn tính từ thư mục gốc repo; có thể thay bằng đường dẫn tuyệt đối trên máy.
+source_root = "Vehicle-10/vehicle-10"
+
+# Thứ tự ID đề xuất cho project mới; chưa phải nhãn dữ liệu đã rà duyệt.
+classes = ["motorcycle", "car", "truck", "bus"]
+display_names = ["Xe máy", "Ô tô", "Xe tải", "Xe buýt"]
+
+# Tỉ lệ mục tiêu chỉ áp dụng sau khi rà nhãn và xử lý trùng.
+train_ratio = 0.70
+validation_ratio = 0.15
+test_ratio = 0.15
+seed = 2026

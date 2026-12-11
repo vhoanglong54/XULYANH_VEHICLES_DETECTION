@@ -1,0 +1,45 @@
+name: Task triển khai
+description: Một đầu việc có kết quả bàn giao và tiêu chí hoàn thành rõ ràng.
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: "Dùng một Issue cho một kết quả có thể review. Gán một người thực hiện; người khác review PR."
+  - type: textarea
+    id: goal
+    attributes:
+      label: Mục tiêu và yêu cầu gốc
+      description: Nêu mục tiêu, mục liên quan trong PDF hoặc detai.txt.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Phạm vi và kết quả bàn giao
+      description: Ghi file, lệnh, bảng hoặc chức năng dự kiến; nêu việc không thuộc task nếu dễ nhầm.
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Tiêu chí hoàn thành và kiểm thử
+      description: Liệt kê điều reviewer cần xác minh trước khi merge.
+    validations:
+      required: true
+  - type: input
+    id: dependencies
+    attributes:
+      label: Phụ thuộc
+      description: Ghi số Issue cần xong trước, hoặc "Không".
+  - type: dropdown
+    id: area
+    attributes:
+      label: Lĩnh vực phụ trách chính
+      options:
+        - Data Pipeline
+        - AI / Model
+        - Application
+        - Báo cáo
+        - Hạ tầng / cộng tác
+    validations:
+      required: true

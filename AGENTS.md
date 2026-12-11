@@ -1,0 +1,12 @@
+# Quy tắc làm việc trong workspace
+
+- Giao tiếp với người dùng bằng tiếng Việt.
+- Khi tiếp tục từ phiên trước, đọc `.ai/STATE.md` và `.ai/HANDOFF.md` trước; kiểm tra trạng thái thực tế của các đường dẫn liên quan rồi mới hành động.
+- Chỉ đọc tài liệu liên quan đến nhiệm vụ: `.ai/PROJECT.md` cho yêu cầu bền vững, `.ai/DECISIONS.md` cho quyết định, `.ai/REPO_MAP.md` để tìm file. Tài liệu gốc `YeuCau_DoAn_XuLyAnh.pdf` và `detai.txt` có ưu tiên cao hơn bộ nhớ nếu có mâu thuẫn.
+- Sau thay đổi hoặc quyết định quan trọng, cập nhật đúng file sở hữu thông tin đó. Kết thúc một giai đoạn hoặc khi người dùng muốn chuyển chat, dùng skill `checkpoint` để cập nhật trạng thái và bàn giao. Không sao chép cùng nội dung giữa các file.
+- Phân biệt điều đã kiểm chứng trực tiếp, điều người dùng/tác giả công bố và điều chưa xác minh; ghi nguồn bằng đường dẫn hoặc URL ngắn khi cần.
+- Không quét toàn bộ ảnh, ZIP, model weights, cache hay file sinh ra nếu nhiệm vụ không cần; ưu tiên kiểm tra cấu trúc và metadata trước.
+- Không lưu API key, token, mật khẩu hoặc bí mật vào bộ nhớ. Không tự tải lại dataset: người dùng đã chọn tự tải; chỉ thay đổi khi có yêu cầu mới.
+- Đề tài có đúng bốn nhãn: xe máy, ô tô, xe tải, xe buýt. Không tự đổi ontology hay gộp `taxi`/`minibus` vào nhãn khác nếu chưa kiểm tra và thống nhất.
+- Repo dùng GitHub Flow: mỗi task triển khai trên branch riêng, mở Pull Request, có kiểm thử phù hợp và ít nhất một người khác review trước khi merge vào `main`. Xem `CONTRIBUTING.md`; Issue/PR là nguồn trạng thái task, bộ nhớ `.ai/` chỉ là checkpoint có thể lỗi thời.
+- Với mọi thao tác cập nhật Git/GitHub do trợ lý AI thực hiện (commit, push, PR, Issue, Project, merge, cấu hình), phải có người dùng duyệt phạm vi thao tác trước. Lệnh đọc để kiểm tra trạng thái không phải cập nhật. Chỉ coi yêu cầu triển khai hiện hành là ủy quyền cho chính phạm vi người dùng đã nêu; không suy ra quyền tự động cập nhật trong các lượt sau.
