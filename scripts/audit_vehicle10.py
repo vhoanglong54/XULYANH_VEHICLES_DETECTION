@@ -55,9 +55,14 @@ def load_candidates(root: Path) -> list[Candidate]:
         for index, (raw_path, label_id) in enumerate(zip(data["path"], data["label"])):
             if not isinstance(raw_path, str):
                 raise ValueError(f"Path không phải chuỗi: {metadata_file}, dòng {index}")
-            class_name = PurePosixPath(raw_path).parts[0] if raw_path else ""
+            parts = PurePosixPath(raw_path).parts
+            if not parts:
+                raise ValueError(f"Path không hợp lệ: {metadata_file}, dòng {index}: {raw_path!r}")
+            class_name = parts[0]
             if class_name in TARGET_CLASSES:
                 candidates.append(Candidate(split, class_name, raw_path, label_id))
+    if not candidates:
+        raise ValueError("Không có ảnh ứng viên thuộc bốn lớp trong metadata nguồn")
     return candidates
 
 
@@ -81,6 +86,8 @@ def audit(root: Path, min_side: int = 32) -> tuple[dict, list[Problem], list[dic
         parts = relative.parts
         if (
             relative.is_absolute()
+            or relative.as_posix() != item.path
+            or "\\" in item.path or ":" in item.path
             or len(parts) != 2
             or parts[0] != item.class_name
             or any(part in (".", "..") for part in parts)
