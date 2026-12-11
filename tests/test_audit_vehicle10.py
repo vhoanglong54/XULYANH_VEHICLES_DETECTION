@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+import pytest
 from PIL import Image
 
 from scripts.audit_vehicle10 import SOURCE_CLASSES, audit, write_results
@@ -83,3 +84,34 @@ def test_format_and_size_problems_are_reported_independently(tmp_path: Path) -> 
     reasons = {p.reason for p in problems if p.path == "bus/small_png_in_jpg.jpg"}
     assert reasons == {"format_mismatch", "too_small"}
     assert summary["classes"]["bus"]["accepted"] == 0
+
+
+@pytest.mark.parametrize("paths,labels", [([], []), (["taxi/ignored.jpg"], [7])])
+def test_empty_candidate_scope_is_not_a_successful_audit(tmp_path, paths, labels):
+    for split in ("train", "valid"):
+        (tmp_path / f"{split}_meta.json").write_text(
+            json.dumps({"path": paths if split == "train" else [],
+                        "label": labels if split == "train" else []}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Không có ảnh ứng viên"):
+        audit(tmp_path)
+
+
+def test_noncanonical_path_cannot_decode_an_image_twice(tmp_path):
+    make_fixture(tmp_path)
+    meta_path = tmp_path / "valid_meta.json"
+    metadata = json.loads(meta_path.read_text(encoding="utf-8"))
+    metadata["path"].append("motorcycle/./good.jpg")
+    metadata["label"].append(SOURCE_CLASSES.index("motorcycle"))
+    meta_path.write_text(json.dumps(metadata), encoding="utf-8")
+    summary, problems, _ = audit(tmp_path)
+    assert summary["classes"]["motorcycle"]["decoded"] == 1
+    assert any(p.path == "motorcycle/./good.jpg" and p.reason == "invalid_metadata" for p in problems)
+
+
+def test_dot_metadata_path_reports_a_value_error_instead_of_crashing(tmp_path):
+    for split in ("train", "valid"):
+        (tmp_path / f"{split}_meta.json").write_text(
+            json.dumps({"path": ["."] if split == "train" else [],
+                        "label": [0] if split == "train" else []}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Path không hợp lệ"):
+        audit(tmp_path)
