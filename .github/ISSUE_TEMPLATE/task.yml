@@ -27,6 +27,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: start
+    attributes:
+      label: Đầu vào và cách bắt đầu
+      description: Dataset/interface cần dùng, link tài liệu hoặc PR, branch gốc, lệnh thiết lập và các bước thực hiện; phân biệt phần làm ngay và phần chờ.
+    validations:
+      required: true
+  - type: textarea
     id: deliverable
     attributes:
       label: Phạm vi và đầu ra
@@ -37,14 +44,21 @@ body:
     id: done
     attributes:
       label: Tiêu chí hoàn thành
-      description: Nêu kiểm thử và bằng chứng reviewer cần xem.
+      description: Nêu lệnh kiểm thử, kết quả mong đợi và bằng chứng để người dùng duyệt PR.
     validations:
       required: true
   - type: input
     id: blockers
     attributes:
       label: Blocked by
-      description: Ghi số Issue phải hoàn tất trước hoặc "Không".
+      description: Ghi tên và link Issue phải hoàn tất trước hoặc "Không".
+  - type: textarea
+    id: handoff
+    attributes:
+      label: Bàn giao
+      description: Ghi tài khoản nhận kết quả, bước tiếp theo dùng đầu ra này và cách nộp PR (người dùng duyệt, không bắt buộc review chéo).
+    validations:
+      required: true
   - type: dropdown
     id: area
     attributes:
