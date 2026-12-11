@@ -7,3 +7,5 @@ Quân = TV2 (`quanpt090706`), Thư = TV3 (`UThuu`); Issue đã gán đúng tài 
 TV1 đã push PR hạ tầng #20, kiểm định ảnh #21, chính sách nhãn nháp #22 và công cụ manifest nháp #23; cả bốn CI xanh ở lần kiểm cuối. Hai PR đầu sẵn sàng để người dùng duyệt. Hai PR sau chờ bảng rà và quyết định dữ liệu thật; tool manifest đã đạt 35 test, metadata thật 20.756 hàng pending, chưa tạo split train/test. Train chờ loader/hợp đồng. Xem .ai/STATE.md cho bằng chứng và docs/TASK_ORDER.md để mở Issue theo tên.
 
 Khi tiếp tục: kiểm head/CI trước; merge PR hạ tầng rồi kiểm định ảnh khi người dùng duyệt, đồng bộ các branch con với main nếu cần. Nhận bảng Quân, chốt chính sách cùng người dùng, chạy manifest thật và bàn giao cho loader. Không tải lại dataset hoặc sửa nguồn.
+
+Lần rà mới nhất đã thêm docs/REQUIREMENTS_CHECK.md và docs/TV1_CODE_MAP.md; audit sửa scope rỗng/path alias, manifest kiểm thêm actual_ratios. Test nhánh kiểm định 10, nhãn 13, manifest tổng hợp 40 đều đạt. Xem section rà soát trong STATE; quy tắc giao Issue chi tiết đã được lưu trong AGENTS/mẫu Issue.
