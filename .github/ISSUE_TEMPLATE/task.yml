@@ -15,10 +15,10 @@ body:
   - type: input
     id: reviewer
     attributes:
-      label: Người review
-      description: Khác người phụ trách và tác giả PR.
+      label: Người góp ý kỹ thuật (tùy chọn)
+      description: PR do người dùng duyệt; không bắt buộc thêm người review.
     validations:
-      required: true
+      required: false
   - type: textarea
     id: goal
     attributes:

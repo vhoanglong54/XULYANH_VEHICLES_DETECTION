@@ -1,5 +1,9 @@
 # Bàn giao
 
-Đang triển khai yêu cầu hoàn tất phần TV1 có thể làm và cập nhật GitHub. Người dùng đã duyệt commit/push và bàn giao; TV2 = Quân (`quanpt090706`), TV3 = Thư (`UThuu`). Issue đã gán đúng người; PR hạ tầng yêu cầu Thư review, PR kiểm định ảnh yêu cầu Quân review. Quy tắc vẫn yêu cầu reviewer khác tác giả trước khi merge `main`.
+Người dùng đã duyệt triển khai/commit/push và bàn giao. Quy trình mới chỉ cần người dùng duyệt PR để merge, không chờ approval thành viên khác; GitHub đã bỏ yêu cầu một approval. Không tự suy rằng các PR hiện tại đã được người dùng duyệt merge.
 
-Tiếp tục: xuất bản hướng dẫn dữ liệu/bản đồ bước trên nhánh hạ tầng; đồng bộ các nhánh kiểm định và chính sách nhãn để reviewer có thể chạy cùng cấu trúc repo. Chuẩn bị phần công cụ tạo manifest có thể kiểm thử khi chưa có bảng duyệt thật, ghi rõ phần chưa đủ dữ liệu. Không chốt chính sách nhãn, số ảnh sạch hoặc kết quả train khi chưa có đầu vào tương ứng.
+Quân = TV2 (`quanpt090706`), Thư = TV3 (`UThuu`); Issue đã gán đúng tài khoản, bình luận bàn giao có @mention và link tài liệu. Quân bắt đầu Bước 02 — Rà ảnh trùng, gần trùng và nhãn nghi vấn; Thư chuẩn bị Bước 05 — Chốt hợp đồng dự đoán chung cho Model và App bằng mapping nháp/mock rồi làm giao diện. Có thể chuẩn bị trên nhánh phụ thuộc, không đợi thêm vòng review.
+
+TV1 đã push PR hạ tầng #20, kiểm định ảnh #21, chính sách nhãn nháp #22 và công cụ manifest nháp #23. Hai PR đầu sẵn sàng để người dùng duyệt. Hai PR sau chờ bảng rà và quyết định dữ liệu thật; tool manifest đã đạt 35 test, metadata thật 20.756 hàng pending, chưa tạo split train/test. Train chờ loader/hợp đồng. Xem .ai/STATE.md cho bằng chứng và docs/TASK_ORDER.md để mở Issue theo tên.
+
+Khi tiếp tục: kiểm head/CI trước; merge PR hạ tầng rồi kiểm định ảnh khi người dùng duyệt, đồng bộ các branch con với main nếu cần. Nhận bảng Quân, chốt chính sách cùng người dùng, chạy manifest thật và bàn giao cho loader. Không tải lại dataset hoặc sửa nguồn.
