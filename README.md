@@ -4,6 +4,8 @@ Phân loại loại xe nổi bật trong ảnh thành đúng bốn nhãn: xe má
 
 Yêu cầu gốc: [đề tài](detai.txt) và [PDF học phần](YeuCau_DoAn_XuLyAnh.pdf). [Bản đồ 11 bước](docs/TASK_ORDER.md) nối tên việc, người phụ trách, phụ thuộc và GitHub Issue; trạng thái mới nhất nằm trong các Issue/PR.
 
+Xem [đối chiếu yêu cầu và hướng triển khai](docs/REQUIREMENTS_CHECK.md), [vị trí mã TV1 trên từng nhánh](docs/TV1_CODE_MAP.md).
+
 ## Thiết lập
 
 - Python 3.10 trở lên.
