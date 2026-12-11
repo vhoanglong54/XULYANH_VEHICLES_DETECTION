@@ -1,20 +1,17 @@
 # Trạng thái kiểm chứng
 
-Cập nhật 2026-12-11. Snapshot; kiểm tra Git, PR, Issues và file thật khi tiếp tục.
+Cập nhật 2026-12-11. Đây là snapshot; khi tiếp tục phải kiểm tra Git, PR, Issues và file thật.
 
-## Repo
+## Repo và backlog
 
-- `origin/main` ở `f8be03d`; PR #20 dọn repo mở, CI xanh, chưa merge. Issue #2 mời thành viên do người dùng tự xử lý.
-- Branch `feature/3-dataset-decode-audit` đã push và PR #21 mở vào `main`; chưa merge. CI trên commit mã `222cd2f` thành công. Người dùng đã duyệt commit/push/PR cho Issue #3 trong lượt 2026-12-11; các cập nhật Git/GitHub về sau vẫn cần duyệt phạm vi.
-- Trên branch #3 có `scripts/audit_vehicle10.py`, test fixture, dependency Pillow và CI cài package, cùng kết quả tổng hợp trong `docs/DATA.md`. Kiểm tra cục bộ `pytest` 5/5, `compileall` và `git diff --check` đạt.
+- Repo GitHub có 11 Issue kỹ thuật mở, tiêu đề `Bước NN [TVx]: tên việc` với NN liên tục 01–11; các tiêu đề và PR #21/#22 đã được đổi trực tiếp trên GitHub trong lượt 2026-12-11. Số `#` là ID liên kết, không phải thứ tự; #2 và #14–#18 đã xóa, #19 là hạ tầng riêng. Bản đồ bước ↔ Issue và phụ thuộc nằm ở `docs/TASK_ORDER.md` (trong nhánh hạ tầng đang cập nhật). Mỗi Issue ghi owner, reviewer khác owner, đầu ra và phụ thuộc; các tham chiếu tồn tại, không có vòng phụ thuộc.
+- TV1 (`vhoanglong54`) đã được gán vào Issues #3, #5, #6, #8, #19. TV2 là Quân (`quanpt090706`), TV3 là Thư (`UThuu`), đã gán toàn bộ Issue của họ. Đã yêu cầu Thư review PR #20 và Quân review PR #21.
+- Kiểm tra GitHub ngày 2026-12-11: PR #20 của **Hạ tầng [TV1]: Dọn repo mã nguồn để nhóm cùng phát triển** và PR #21 của **Bước 01 [TV1]: Kiểm kê nguồn và kiểm định ảnh Vehicle-10** vẫn mở, chưa có review; PR #22 của **Bước 03 [TV1]: Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng** là draft. `python-checks` thành công trên head đã push `2888516` của PR #21 và `64578ee` của PR #22. PR #20 cần TV3 review/merge trước; sau đó đồng bộ PR #21 với `main` và để TV2 review. Không bỏ qua bảo vệ `main`.
+- Worktree chính ở nhánh `chore/19-source-only-repo-cleanup`, có thay đổi cục bộ chưa commit: quy ước tên, mẫu Issue, `docs/TASK_ORDER.md`, `docs/DATA_REVIEW_GUIDE.md`, README và checkpoint. Người dùng đã duyệt triển khai toàn bộ phần TV1 có thể làm, commit/push, bàn giao và cập nhật trạng thái Issue trong yêu cầu hiện hành; đang xuất bản phần tài liệu vào PR #20, chưa merge main. Worktree `D:/xulyanh_issue3` ở nhánh `feature/3-dataset-decode-audit`, commit `2888516` đã push. Worktree `D:/xulyanh_issue5` ở nhánh `feature/5-label-policy-and-examples`, commit `64578ee` đã push và mở PR draft. `main` cục bộ và remote vẫn ở `f8be03d`; kết quả của các PR chưa vào `main`.
+- Sau đổi tên, kiểm lại GitHub qua API xác nhận đủ 11 tiêu đề `Bước 01`–`Bước 11`; tiêu đề và body PR #21/#22 đã đồng bộ, PR #20/#21/#22 vẫn mở và đều 0 review. Trong worktree chính, `git diff --check` đạt, không còn mẫu tên `/11` trong tài liệu liên quan, liên kết nội bộ hợp lệ, bảng thứ tự có 11 hàng và `python -m pytest -q` đạt 3/3. Đây là kiểm tra mã/tài liệu cục bộ; hướng dẫn mới chưa được TV2/TV3 review.
 
 ## Dữ liệu
 
-- Đã giải mã toàn bộ 20.756 ảnh ứng viên thuộc motorcycle/car/truck/bus từ metadata Vehicle-10 bằng Pillow `Image.open` + `load`. Không có ảnh thiếu, rỗng, không giải mã được hoặc dưới 32 px mỗi cạnh.
-- Ba file mang đuôi `.jpg` nhưng nội dung PNG: hai truck ở train, một car ở valid. 20.753 ảnh qua kiểm tra định dạng và kích thước; ba ảnh chờ review chính sách, không sửa/xóa nguồn. Chi tiết đường dẫn, phương pháp và bảng lớp ở `docs/DATA.md`.
-- Kết quả cục bộ `runs/data-audit/{summary.json,issues.csv,dimensions.csv}` được Git bỏ qua. Bảng kích thước có 15.017 dòng và tổng count 20.756.
-- Chưa rà nhãn toàn tập, ảnh gần trùng, tạo manifest hoặc test độc lập. Taxi/minibus chưa gộp. Hai cặp motorcycle trùng byte qua split gốc vẫn chờ Issue #4.
-
-## Phụ thuộc
-
-- Cần reviewer khác tác giả cho PR #20 và PR #3; không bypass bảo vệ `main`. #4 phụ thuộc #3, #5 phụ thuộc #4, #6 phụ thuộc #3–#5.
+- Vehicle-10 cục bộ: 36.006 ảnh theo metadata/ZIP/đĩa; 20.756 ảnh thuộc bốn lớp ứng viên. Kiểm lại ZIP metadata thấy 36.008 file gồm 36.006 ảnh và 2 JSON, không thiếu/dư path hoặc lệch kích thước so với đĩa. Chạy lại nhánh kiểm định ảnh trên 20.756 ảnh: 20.756 giải mã, 20.753 qua cổng, ba file `.jpg` chứa PNG; `summary.json`, `issues.csv`, `dimensions.csv` trùng SHA-256 với lần trước. Test 6/6, `compileall` và `git diff --check` đạt. Kết quả có trên PR #21, chưa vào `main`.
+- Kiểm tra sơ bộ cục bộ cho #4: năm cặp trùng byte trong bốn lớp, gồm hai cặp qua split nguồn. pHash 64-bit với ngưỡng Hamming ≤ 6 cho 83 cặp *ứng viên* gần trùng ngoài cặp byte, 32 cặp khác nhãn. Hai ví dụ khác nhãn đã xem trực quan; kết quả và giới hạn được bàn giao trong comment Issue #4. Script/CSV ở `runs/data-audit/`, Git bỏ qua; chưa qua review và chưa là quyết định lọc/sửa nhãn.
+- Phần chuẩn bị của **Bước 03 [TV1]: Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng** ở PR draft #22: mapping đề xuất, CSV path/SHA-256 của bốn ảnh, script xuất ảnh, test, tài liệu chính sách nháp và cấu hình pytest. Test 6/6, `compileall` và CI thành công; script xác thực metadata/hash rồi xuất bốn ảnh vào `runs/issue5-examples/` được Git bỏ qua, đã xem trực quan. CSV vẫn ghi `pending_TV2_TV3`. Chính sách nhãn và số ảnh giữ/loại/đổi chờ **Bước 02 [TV2]: Rà ảnh trùng, gần trùng và nhãn nghi vấn** cùng TV2/TV3 xác nhận. Hướng dẫn cụ thể cho TV2 mới soạn ở `docs/DATA_REVIEW_GUIDE.md` trong nhánh hạ tầng để bàn giao qua GitHub. Chưa có manifest bốn nhãn, test độc lập, loader, mô hình huấn luyện hoặc demo chạy thật. Không gộp `taxi`/`minibus` và không sửa dữ liệu nguồn khi chưa có chính sách được review.

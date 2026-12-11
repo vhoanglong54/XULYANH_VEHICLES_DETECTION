@@ -1,5 +1,5 @@
 # Bàn giao
 
-Branch `feature/3-dataset-decode-audit` đã push và PR #21 mở; CI trên commit mã thành công, chưa merge. Issue #3 có script, test và kết quả thật trong `docs/DATA.md`; ba ảnh sai đuôi chờ review chính sách. PR #20 dọn repo còn mở, chưa vào `main`.
+Đang triển khai yêu cầu hoàn tất phần TV1 có thể làm và cập nhật GitHub. Người dùng đã duyệt commit/push và bàn giao; TV2 = Quân (`quanpt090706`), TV3 = Thư (`UThuu`). Issue đã gán đúng người; PR hạ tầng yêu cầu Thư review, PR kiểm định ảnh yêu cầu Quân review. Quy tắc vẫn yêu cầu reviewer khác tác giả trước khi merge `main`.
 
-Tiếp theo: mời reviewer khác tác giả, merge #20 trước #21 rồi đồng bộ nhánh #3 và giải quyết xung đột `docs/DATA.md`, `.ai/` nếu có; kiểm tra CI trên head mới trước khi merge #21. Người dùng tự mời thành viên ở #2. Giữ dữ liệu nguồn nguyên vẹn, chưa gộp taxi/minibus hay chốt split. Cập nhật Git/GitHub trong lượt sau cần duyệt phạm vi.
+Tiếp tục: xuất bản hướng dẫn dữ liệu/bản đồ bước trên nhánh hạ tầng; đồng bộ các nhánh kiểm định và chính sách nhãn để reviewer có thể chạy cùng cấu trúc repo. Chuẩn bị phần công cụ tạo manifest có thể kiểm thử khi chưa có bảng duyệt thật, ghi rõ phần chưa đủ dữ liệu. Không chốt chính sách nhãn, số ảnh sạch hoặc kết quả train khi chưa có đầu vào tương ứng.
