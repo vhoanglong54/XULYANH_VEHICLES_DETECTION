@@ -66,3 +66,20 @@ def test_bad_label_and_duplicate_path_are_not_decoded_twice(tmp_path: Path) -> N
         ("motorcycle/good.jpg", "invalid_metadata"),
         ("motorcycle/good.jpg", "duplicate_path"),
     }
+
+
+def test_format_and_size_problems_are_reported_independently(tmp_path: Path) -> None:
+    make_fixture(tmp_path)
+    Image.new("RGB", (16, 20), "yellow").save(
+        tmp_path / "bus" / "small_png_in_jpg.jpg", format="PNG"
+    )
+    metadata = json.loads((tmp_path / "valid_meta.json").read_text(encoding="utf-8"))
+    metadata["path"].append("bus/small_png_in_jpg.jpg")
+    metadata["label"].append(SOURCE_CLASSES.index("bus"))
+    (tmp_path / "valid_meta.json").write_text(json.dumps(metadata), encoding="utf-8")
+
+    summary, problems, _ = audit(tmp_path)
+
+    reasons = {p.reason for p in problems if p.path == "bus/small_png_in_jpg.jpg"}
+    assert reasons == {"format_mismatch", "too_small"}
+    assert summary["classes"]["bus"]["accepted"] == 0

@@ -125,16 +125,18 @@ def audit(root: Path, min_side: int = 32) -> tuple[dict, list[Problem], list[dic
         count["decoded"] += 1
         formats[item.class_name][image_format] += 1
         sizes[item.class_name, width, height] += 1
-        if image_format != EXPECTED_FORMAT[relative.suffix.lower()]:
+        format_ok = image_format == EXPECTED_FORMAT[relative.suffix.lower()]
+        size_ok = min(width, height) >= min_side
+        if format_ok:
+            count["format_ok"] += 1
+        else:
             problems.append(Problem(item.split, item.class_name, item.path,
                                     "format_mismatch", f"Định dạng thật: {image_format}"))
-            continue
-        count["format_ok"] += 1
-        if min(width, height) < min_side:
+        if not size_ok:
             problems.append(Problem(item.split, item.class_name, item.path,
                                     "too_small", f"{width}x{height}; ngưỡng {min_side}px mỗi cạnh"))
-            continue
-        count["accepted"] += 1
+        if format_ok and size_ok:
+            count["accepted"] += 1
 
     summary = {
         "source": "Vehicle-10 train_meta.json + valid_meta.json",

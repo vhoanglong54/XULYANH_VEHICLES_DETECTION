@@ -8,7 +8,7 @@ Bố cục repo dựa trên quy ước [Cookiecutter Data Science](https://cooki
 
 ## Trạng thái
 
-- Đã kiểm định sự đầy đủ về đường dẫn, số lượng và kích thước của bản giải nén Vehicle-10; xem `docs/DATA.md`.
+- Đã kiểm định cấu trúc nguồn và giải mã 20.756 ảnh ứng viên thuộc bốn lớp; xem `docs/DATA.md`.
 - Đã dựng cấu trúc repo và một lệnh kiểm tra metadata nguồn có thể chạy lại.
 - Chưa chốt manifest bốn nhãn, train/validation/test, mô hình, demo hoặc báo cáo.
 
@@ -16,13 +16,14 @@ Bố cục repo dựa trên quy ước [Cookiecutter Data Science](https://cooki
 
 1. Cài Python 3.10 trở lên.
 2. Tự tải Vehicle-10 từ liên kết trong [repo tác giả](https://github.com/yjzhai-cs/Vehicle-10), giải nén dữ liệu vào `Vehicle-10/vehicle-10/` ở thư mục gốc repo này, hoặc đặt ở vị trí riêng và truyền `--root` khi kiểm tra. Ảnh nguồn và ZIP không được đưa vào Git.
-3. Kiểm tra cấu trúc dữ liệu:
+3. Kiểm tra cấu trúc dữ liệu và giải mã bốn lớp ứng viên:
 
    ```powershell
    python scripts/check_source.py --root Vehicle-10/vehicle-10
+   python -m scripts.audit_vehicle10 --root Vehicle-10/vehicle-10 --out runs/data-audit --min-side 32
    ```
 
-Lệnh trên chỉ kiểm tra metadata, đường dẫn và kích thước file; nó không giải mã toàn bộ ảnh hay đánh giá nhãn bằng mắt. Cấu hình đường dẫn mẫu nằm ở `configs/data.example.toml`; mỗi thành viên có thể tạo `configs/data.local.toml` cho máy mình.
+Lệnh đầu kiểm tra metadata và đường dẫn; lệnh sau giải mã ảnh, đo kích thước và kiểm định dạng thật. Lệnh kiểm định trả mã 1 nếu có ảnh cần review, gồm ba file PNG mang đuôi JPG trong bản dữ liệu đã kiểm. Các lệnh này chưa rà nhãn bằng mắt. Cấu hình đường dẫn mẫu nằm ở `configs/data.example.toml`; mỗi thành viên có thể tạo `configs/data.local.toml` cho máy mình.
 
 ## Bố cục repo
 
