@@ -10,3 +10,5 @@
 - GitHub Issues #3–#13: 11 bước kỹ thuật, ghi owner `[TVx]` và phụ thuộc; #19 theo dõi việc dọn repo hạ tầng. Issue/PR là nguồn trạng thái task.
 
 - PR Bước 04: worktree D:/xulyanh_issue6, docs/MANIFEST.md và scripts/build_manifest.py; source src/vehicle_classifier/data/manifest.py, tests/test_manifest.py. Các file này trên nhánh feature/6-reviewed-manifest, chưa có ở main/nhánh hạ tầng.
+
+- docs/REQUIREMENTS_CHECK.md: đối chiếu yêu cầu PDF/đề tài với đầu việc và bằng chứng; docs/TV1_CODE_MAP.md: file/branch/worktree của mã TV1.
