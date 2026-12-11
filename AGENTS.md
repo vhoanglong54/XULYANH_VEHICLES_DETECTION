@@ -1,6 +1,7 @@
 # Quy tắc làm việc trong workspace
 
 - Giao tiếp với người dùng bằng tiếng Việt.
+- Repo chỉ quản lý mã nguồn, cấu hình, kiểm thử, tài liệu kỹ thuật và checkpoint AI; công việc viết báo cáo khoa học nằm ngoài repo. Giữ PDF và detai.txt làm nguồn yêu cầu cho phần mã.
 - Khi tiếp tục từ phiên trước, đọc `.ai/STATE.md` và `.ai/HANDOFF.md` trước; kiểm tra trạng thái thực tế của các đường dẫn liên quan rồi mới hành động.
 - Chỉ đọc tài liệu liên quan đến nhiệm vụ: `.ai/PROJECT.md` cho yêu cầu bền vững, `.ai/DECISIONS.md` cho quyết định, `.ai/REPO_MAP.md` để tìm file. Tài liệu gốc `YeuCau_DoAn_XuLyAnh.pdf` và `detai.txt` có ưu tiên cao hơn bộ nhớ nếu có mâu thuẫn.
 - Sau thay đổi hoặc quyết định quan trọng, cập nhật đúng file sở hữu thông tin đó. Kết thúc một giai đoạn hoặc khi người dùng muốn chuyển chat, dùng skill `checkpoint` để cập nhật trạng thái và bàn giao. Không sao chép cùng nội dung giữa các file.

@@ -1,25 +1,23 @@
-## Issue và mục tiêu
-
 Closes #
 
-## Thay đổi và đầu ra
+## Thay đổi
 
 -
 
-## Kiểm thử đã thực hiện
+## Kiểm thử
 
-| Lệnh/cách kiểm | Kết quả |
+| Lệnh hoặc cách kiểm | Kết quả |
 | --- | --- |
 | | |
 
-## Kiểm tra trước review
+## Handoff
 
-- [ ] Đúng phạm vi Issue và yêu cầu PDF/`detai.txt` liên quan.
-- [ ] Không đưa ảnh gốc, ZIP, trọng số, cache, secret hoặc cấu hình cá nhân vào PR.
-- [ ] Nếu đụng dữ liệu: giữ đúng bốn nhãn; quyết định nhãn/split có bằng chứng và không dùng test để chọn mô hình.
-- [ ] Tài liệu chạy lại và các giới hạn/chưa kiểm đã được ghi rõ.
-- [ ] `.ai/` chỉ ghi sự kiện đã xác minh; handoff nói rõ trạng thái branch/PR/merge, không nhận việc chưa merge là hoàn tất trên `main`.
+- Branch/commit và đầu ra:
+- Việc còn dở hoặc rủi ro:
 
-## Handoff cho reviewer
+## Kiểm tra trước merge
 
-Điểm cần xem kỹ, việc còn dở hoặc phụ thuộc:
+- [ ] Đúng phạm vi Issue và bốn nhãn của đề tài.
+- [ ] Không có ảnh gốc, ZIP, weights, cache, secret hoặc cấu hình cục bộ.
+- [ ] Quyết định nhãn/split có bằng chứng; test không dùng để chọn mô hình.
+- [ ] Reviewer khác tác giả đã kiểm tra; CI xanh; mọi comment đã xử lý.
