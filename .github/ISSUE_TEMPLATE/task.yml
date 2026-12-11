@@ -1,6 +1,6 @@
 name: Task triển khai
 description: Một thay đổi mã hoặc tài liệu kỹ thuật có thể review.
-title: "[GG.B][AREA] "
+title: "Bước <số>: "
 body:
   - type: textarea
     id: goal

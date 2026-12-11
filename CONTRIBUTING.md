@@ -4,10 +4,10 @@ Repo dùng GitHub Flow. Mỗi thay đổi có Issue, branch riêng, PR vào main
 
 ## Một task
 
-1. Nhận Issue; kiểm tra owner, tiêu chí hoàn thành và quan hệ Blocked by. Việc phụ thuộc phải được merge trước khi triển khai phần tích hợp.
+1. Nhận Issue theo `Bước N`; kiểm tra owner, tiêu chí hoàn thành và quan hệ Blocked by. Số bước là thứ tự gợi ý nhận việc; task độc lập có thể làm song song.
 2. Kiểm tra git status, cập nhật main, rồi tạo branch dạng feature/<issue>-<slug>, fix/<issue>-<slug>, docs/<issue>-<slug> hoặc chore/<issue>-<slug>.
 3. Chỉ sửa phạm vi của Issue. Chạy test liên quan và ghi lệnh, kết quả thực tế vào PR.
-4. Commit theo Conventional Commits, ví dụ feat(data): add manifest validator. Đặt tiêu đề PR theo mẫu `Issue #<số>: <mô tả ngắn>`; số PR do GitHub cấp riêng.
+4. Commit theo Conventional Commits, ví dụ feat(data): add manifest validator. Tiêu đề PR dùng cùng `Bước N` và tên việc của Issue; số PR do GitHub cấp riêng.
 5. PR liên kết Issue bằng Closes #<issue>. Reviewer kiểm tra mã, dữ liệu, test và tiêu chí hoàn thành; tác giả sửa theo review.
 6. Sau approval và CI xanh, squash merge, xóa branch và đồng bộ main. Issue chỉ đóng khi kết quả đã vào main.
 
