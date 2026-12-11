@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Đồ án phân loại bốn loại phương tiện giao thông từ ảnh"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["Pillow>=10,<13"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
