@@ -1,6 +1,6 @@
 # Chính sách nhãn bốn lớp — bản nháp bàn giao #5
 
-Trạng thái: **đề xuất, chưa chốt**. Issue #5 phụ thuộc kết quả rà ảnh trùng/nhãn của #4 và cần TV2, TV3 xác nhận. File này không phải danh sách ảnh đã được duyệt để train.
+Trạng thái: **đề xuất, chưa chốt**. Issue #5 phụ thuộc kết quả rà ảnh trùng/nhãn của #4 và cần người dùng duyệt chính sách cùng PR; Quân/Thư có thể góp ý. File này không phải danh sách ảnh đã được duyệt để train.
 
 ## Nguồn và phạm vi
 
@@ -17,20 +17,20 @@ Chỉ bốn thư mục `motorcycle`, `car`, `truck`, `bus` là **ứng viên**. 
 | 2 | truck | xe tải | 9 |
 | 3 | bus | xe buýt | 2 |
 
-Mã trong `src/vehicle_classifier/labels.py` giữ mapping này để manifest, mô hình và demo dùng cùng thứ tự. TV2/TV3 cần xác nhận thứ tự trước khi #6 tạo manifest và #11 chốt hợp đồng dự đoán.
+Mã trong `src/vehicle_classifier/labels.py` giữ mapping này để manifest, mô hình và demo dùng cùng thứ tự. Người dùng chốt thứ tự trước khi #6 tạo manifest và #11 chốt hợp đồng dự đoán.
 
 ## Quy tắc cần nhóm duyệt
 
 1. Ảnh chỉ được giữ cho classification khi một loại xe nổi bật hoặc ảnh crop thể hiện rõ một loại; ảnh nhiều xe khác loại, thiếu phần nhận diện hoặc nhãn gây tranh cãi chuyển vào bảng rà #4. Không tự sửa nhãn từ tên thư mục.
 2. Ảnh trùng byte/cùng cảnh phải được nhóm #4 xác nhận trước khi quyết định giữ một bản hay giữ theo nhóm; tuyệt đối không đưa cùng nhóm vào nhiều split.
-3. Ba file `truck/e8a6241633597e1b7430e0cf5eb06222.jpg`, `truck/Image_15.jpg`, `car/Image_84.jpg` giải mã được bằng Pillow theo nội dung PNG. **Đề xuất** giữ làm ứng viên và để loader đọc theo nội dung thật; không đổi đuôi/sửa nguồn. Quyết định giữ/loại cuối cần TV2/TV3 duyệt cùng kiểm tra nhãn.
+3. Ba file `truck/e8a6241633597e1b7430e0cf5eb06222.jpg`, `truck/Image_15.jpg`, `car/Image_84.jpg` giải mã được bằng Pillow theo nội dung PNG. **Đề xuất** giữ làm ứng viên và để loader đọc theo nội dung thật; không đổi đuôi/sửa nguồn. Quyết định giữ/loại cuối cần người dùng duyệt dựa trên kết quả rà nhãn.
 4. `taxi`/`minibus` không được gộp vào bốn lớp trong bản manifest này. Nếu muốn mở rộng tập ứng viên, nhóm phải rà và ra quyết định riêng.
 
 Chưa có bảng quyết định được duyệt từ #4, nên **chưa thể công bố số ảnh giữ, loại hoặc đổi nhãn**. Người làm #5 sau #4 cần đối chiếu từng ngoại lệ, ghi path, nhãn gốc/nhãn cuối, lý do và reviewer; chạy validator rồi mới chốt số lượng.
 
 ## Minh chứng ảnh ứng viên
 
-`docs/vehicle_examples.csv` ghi một path và SHA-256 mỗi lớp, đều đã xem trực quan và xác minh có trong metadata nguồn. Trạng thái từng hàng là `pending_TV2_TV3`, chưa phải ảnh minh chứng đã được reviewer chấp thuận. Ảnh nguồn và bản sao không đưa vào Git.
+`docs/vehicle_examples.csv` ghi một path và SHA-256 mỗi lớp, đều đã xem trực quan và xác minh có trong metadata nguồn. Trạng thái từng hàng là `pending_user_approval`, chưa phải ảnh minh chứng đã được reviewer chấp thuận. Ảnh nguồn và bản sao không đưa vào Git.
 
 Sau khi cài package (`python -m pip install -e .`), xuất bản sao vào thư mục được Git bỏ qua:
 
@@ -38,4 +38,4 @@ Sau khi cài package (`python -m pip install -e .`), xuất bản sao vào thư 
 python -m scripts.export_examples --root Vehicle-10/vehicle-10 --manifest docs/vehicle_examples.csv --out runs/issue5-examples
 ```
 
-Script kiểm path/split/ID nguồn, SHA-256, mỗi lớp đúng một ảnh và không ghi vào dữ liệu nguồn. Nếu ảnh nguồn thay đổi hoặc bảng sai, lệnh dừng trước khi xuất. TV2/TV3 cần xem bốn ảnh này hoặc thay ứng viên rồi cập nhật path/hash trong CSV.
+Script kiểm path/split/ID nguồn, SHA-256, mỗi lớp đúng một ảnh và không ghi vào dữ liệu nguồn. Nếu ảnh nguồn thay đổi hoặc bảng sai, lệnh dừng trước khi xuất. Người dùng xem bốn ảnh để duyệt cùng PR; Quân/Thư có thể góp ý thay ứng viên, khi đó cập nhật path/hash trong CSV.
