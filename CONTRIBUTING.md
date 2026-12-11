@@ -1,15 +1,17 @@
 # Quy trình cộng tác
 
-Repo dùng GitHub Flow. Mỗi thay đổi có Issue, branch riêng, PR vào main, kiểm thử và ít nhất một reviewer khác tác giả. Chỉ squash merge khi CI xanh và mọi trao đổi đã được xử lý.
+Repo dùng GitHub Flow. Mỗi thay đổi có Issue, branch riêng, PR vào main, kiểm thử và người dùng (`vhoanglong54`) duyệt PR. Chỉ squash merge khi CI xanh và người dùng đồng ý; góp ý kỹ thuật của thành viên khác là tùy chọn.
 
 ## Một task
 
-1. Nhận Issue có tiêu đề `Bước NN [TVx]: tên việc` (hoặc `Hạ tầng [TVx]: tên việc`). Các bước hiện tại đánh số liên tục từ `01` đến `11`; đây là thứ tự phụ thuộc, không buộc task độc lập phải làm lần lượt. Số `#` là ID GitHub để mở liên kết, không phải số bước. Xem [thứ tự, phụ thuộc và tài khoản thành viên](docs/TASK_ORDER.md). `TVx` là owner; gán GitHub assignee tương ứng. Kiểm tra reviewer khác owner, tiêu chí hoàn thành và quan hệ Blocked by.
+1. Nhận Issue có tiêu đề `Bước NN [TVx]: tên việc` (hoặc `Hạ tầng [TVx]: tên việc`). Các bước hiện tại đánh số liên tục từ `01` đến `11`; đây là thứ tự phụ thuộc, không buộc task độc lập phải làm lần lượt. Số `#` là ID GitHub để mở liên kết, không phải số bước. Xem [thứ tự, phụ thuộc và tài khoản thành viên](docs/TASK_ORDER.md). `TVx` là owner; gán GitHub assignee tương ứng. Kiểm tra tiêu chí hoàn thành và quan hệ Blocked by. Có thể chuẩn bị mã/fixture trên branch phụ thuộc khi chưa có dữ liệu cuối.
 2. Kiểm tra git status, cập nhật main, rồi tạo branch dạng feature/<issue>-<slug>, fix/<issue>-<slug>, docs/<issue>-<slug> hoặc chore/<issue>-<slug>.
 3. Chỉ sửa phạm vi của Issue. Chạy test liên quan và ghi lệnh, kết quả thực tế vào PR.
 4. Commit theo Conventional Commits, ví dụ feat(data): add manifest validator. Tiêu đề PR trùng tiêu đề Issue, gồm số bước và `[TVx]`; số PR do GitHub cấp riêng.
-5. PR liên kết Issue bằng Closes #<issue>. Reviewer kiểm tra mã, dữ liệu, test và tiêu chí hoàn thành; tác giả sửa theo review.
-6. Sau approval và CI xanh, squash merge, xóa branch và đồng bộ main. Issue chỉ đóng khi kết quả đã vào main.
+5. PR liên kết Issue bằng Closes #<issue>. Người dùng xem thay đổi và kết quả test để duyệt; không cần chờ thêm Quân/Thư duyệt.
+6. Sau khi người dùng duyệt PR và CI xanh, squash merge rồi đồng bộ main. Issue chỉ đóng khi kết quả đã vào main.
+
+Người dùng có thể duyệt bằng bình luận trên PR hoặc trong chat nêu rõ PR cần merge; không bắt buộc nút Approve vì tài khoản người dùng cũng có thể là tác giả PR. GitHub được đặt 0 approval bắt buộc, vẫn yêu cầu PR và CI. Phần triển khai xong gắn `status:implemented`; phần thiếu đầu vào gắn `status:blocked`. Không coi code có sẵn là đã có dữ liệu sạch hoặc kết quả train.
 
 ## Dữ liệu và thí nghiệm
 

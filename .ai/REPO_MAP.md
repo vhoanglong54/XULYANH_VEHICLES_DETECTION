@@ -8,3 +8,5 @@
 - .github/: mẫu Issue/PR và CI; CONTRIBUTING.md: quy trình branch, review, merge và handoff.
 - .ai/: checkpoint AI; .agents/skills/checkpoint và resume: quy trình cập nhật/khôi phục.
 - GitHub Issues #3–#13: 11 bước kỹ thuật, ghi owner `[TVx]` và phụ thuộc; #19 theo dõi việc dọn repo hạ tầng. Issue/PR là nguồn trạng thái task.
+
+- PR Bước 04: worktree D:/xulyanh_issue6, docs/MANIFEST.md và scripts/build_manifest.py; source src/vehicle_classifier/data/manifest.py, tests/test_manifest.py. Các file này trên nhánh feature/6-reviewed-manifest, chưa có ở main/nhánh hạ tầng.
