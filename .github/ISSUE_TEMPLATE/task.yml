@@ -1,45 +1,58 @@
 name: Task triển khai
-description: Một đầu việc có kết quả bàn giao và tiêu chí hoàn thành rõ ràng.
-title: "[Task] "
+description: Một thay đổi mã hoặc tài liệu kỹ thuật có thể review.
+title: "Bước <NN> [TVx]: "
 body:
-  - type: markdown
+  - type: dropdown
+    id: owner
     attributes:
-      value: "Dùng một Issue cho một kết quả có thể review. Gán một người thực hiện; người khác review PR."
-  - type: textarea
-    id: goal
+      label: Người phụ trách
+      options:
+        - TV1
+        - TV2
+        - TV3
+    validations:
+      required: true
+  - type: input
+    id: reviewer
     attributes:
-      label: Mục tiêu và yêu cầu gốc
-      description: Nêu mục tiêu, mục liên quan trong PDF hoặc detai.txt.
+      label: Người review
+      description: Khác người phụ trách và tác giả PR.
     validations:
       required: true
   - type: textarea
-    id: scope
+    id: goal
     attributes:
-      label: Phạm vi và kết quả bàn giao
-      description: Ghi file, lệnh, bảng hoặc chức năng dự kiến; nêu việc không thuộc task nếu dễ nhầm.
+      label: Mục tiêu
+      description: Liên kết yêu cầu gốc hoặc Issue liên quan.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Phạm vi và đầu ra
+      description: Nêu file, lệnh hoặc chức năng dự kiến.
     validations:
       required: true
   - type: textarea
     id: done
     attributes:
-      label: Tiêu chí hoàn thành và kiểm thử
-      description: Liệt kê điều reviewer cần xác minh trước khi merge.
+      label: Tiêu chí hoàn thành
+      description: Nêu kiểm thử và bằng chứng reviewer cần xem.
     validations:
       required: true
   - type: input
-    id: dependencies
+    id: blockers
     attributes:
-      label: Phụ thuộc
-      description: Ghi số Issue cần xong trước, hoặc "Không".
+      label: Blocked by
+      description: Ghi số Issue phải hoàn tất trước hoặc "Không".
   - type: dropdown
     id: area
     attributes:
-      label: Lĩnh vực phụ trách chính
+      label: Lĩnh vực chính
       options:
         - Data Pipeline
         - AI / Model
         - Application
-        - Báo cáo
-        - Hạ tầng / cộng tác
+        - Hạ tầng
     validations:
       required: true

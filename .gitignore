@@ -22,6 +22,7 @@
 !/runs/README.md
 /models/*
 !/models/README.md
+/reports/
 *.pt
 *.pth
 *.ckpt

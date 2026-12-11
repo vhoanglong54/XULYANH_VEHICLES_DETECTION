@@ -1,45 +1,35 @@
-# Phân loại phương tiện giao thông từ ảnh
+# Vehicle classifier
 
-Đồ án môn Xử lý ảnh số, đề tài 20. Bài toán chính là **classification một loại xe nổi bật trong ảnh** với đúng bốn nhãn: **xe máy, ô tô, xe tải, xe buýt**. Chức năng đếm nhiều xe chỉ là hướng mở rộng và cần một bài toán detection riêng.
+Phân loại loại xe nổi bật trong ảnh thành đúng bốn nhãn: xe máy, ô tô, xe tải, xe buýt. Đầu vào là ảnh hoặc ảnh crop chứa xe; đếm nhiều xe không thuộc pipeline phân loại hiện tại.
 
-Hai tài liệu gốc của đề tài là [`detai.txt`](detai.txt) và [`YeuCau_DoAn_XuLyAnh.pdf`](YeuCau_DoAn_XuLyAnh.pdf). [Kế hoạch và bảng đối chiếu yêu cầu](docs/PROJECT_PLAN.md) liệt kê từng đầu việc, sản phẩm và trạng thái. [Ghi chú dữ liệu](docs/DATA.md) phân biệt kết quả đã kiểm tra với việc còn phải xác minh.
+Yêu cầu gốc: [đề tài](detai.txt) và [PDF học phần](YeuCau_DoAn_XuLyAnh.pdf). [Bản đồ 11 bước](docs/TASK_ORDER.md) nối tên việc, người phụ trách, phụ thuộc và GitHub Issue; trạng thái mới nhất nằm trong các Issue/PR.
 
-Bố cục repo dựa trên quy ước [Cookiecutter Data Science](https://cookiecutter-data-science.drivendata.org/): tách dữ liệu nguồn, dữ liệu trung gian, dữ liệu đã xử lý, mã nguồn, mô hình và báo cáo. Các thư mục được điều chỉnh theo đúng yêu cầu PDF và quy mô đồ án này.
+## Thiết lập
 
-## Trạng thái
+- Python 3.10 trở lên.
+- Tự chuẩn bị Vehicle-10 từ [nguồn tác giả](https://github.com/yjzhai-cs/Vehicle-10). Đặt dữ liệu tại Vehicle-10/vehicle-10/ hoặc truyền đường dẫn riêng qua --root. Không commit ảnh, ZIP hoặc model weights.
 
-- Đã kiểm định sự đầy đủ về đường dẫn, số lượng và kích thước của bản giải nén Vehicle-10; xem `docs/DATA.md`.
-- Đã dựng cấu trúc repo và một lệnh kiểm tra metadata nguồn có thể chạy lại.
-- Chưa chốt manifest bốn nhãn, train/validation/test, mô hình, demo hoặc báo cáo.
+~~~powershell
+python -m pip install -e .
+python -m pip install pytest
+python scripts/check_source.py --root Vehicle-10/vehicle-10
+python -m scripts.audit_vehicle10 --root Vehicle-10/vehicle-10 --out runs/data-audit --min-side 32
+python -m pytest -q
+~~~
 
-## Bắt đầu trên máy thành viên
+Script kiểm tra metadata, đường dẫn, kích thước và giải mã toàn bộ bốn lớp ứng viên. Lệnh kiểm định trả mã 1 khi còn trường hợp cần rà; ba ảnh PNG mang đuôi JPG được giữ nguyên nguồn và bàn giao cho nhóm duyệt. Kết quả và giới hạn nằm trong [docs/DATA.md](docs/DATA.md); [hướng dẫn rà dữ liệu cho TV2](docs/DATA_REVIEW_GUIDE.md) mô tả đầu ra của bước rà trùng và nhãn. Cấu hình đường dẫn mẫu: configs/data.example.toml.
 
-1. Cài Python 3.10 trở lên.
-2. Tự tải Vehicle-10 từ liên kết trong [repo tác giả](https://github.com/yjzhai-cs/Vehicle-10), giải nén dữ liệu vào `Vehicle-10/vehicle-10/` ở thư mục gốc repo này, hoặc đặt ở vị trí riêng và truyền `--root` khi kiểm tra. Ảnh nguồn và ZIP không được đưa vào Git.
-3. Kiểm tra cấu trúc dữ liệu:
+## Cấu trúc
 
-   ```powershell
-   python scripts/check_source.py --root Vehicle-10/vehicle-10
-   ```
-
-Lệnh trên chỉ kiểm tra metadata, đường dẫn và kích thước file; nó không giải mã toàn bộ ảnh hay đánh giá nhãn bằng mắt. Cấu hình đường dẫn mẫu nằm ở `configs/data.example.toml`; mỗi thành viên có thể tạo `configs/data.local.toml` cho máy mình.
-
-## Bố cục repo
-
-| Đường dẫn | Vai trò |
+| Đường dẫn | Nội dung |
 | --- | --- |
-| `configs/` | Cấu hình dữ liệu và, ở giai đoạn huấn luyện, cấu hình từng thí nghiệm. |
-| `data/raw/` | Quy ước dữ liệu gốc bất biến; ảnh Vehicle-10 hiện đặt ở `Vehicle-10/vehicle-10/` và được bỏ qua bởi Git. |
-| `data/interim/` | Thống kê, danh sách lỗi, ảnh trùng và quyết định rà nhãn trong quá trình chuẩn bị. |
-| `data/processed/` | Manifest đã rà duyệt, mapping bốn nhãn và chia train/validation/test. |
-| `src/vehicle_classifier/` | Mã dùng chung: nạp dữ liệu, biến đổi ảnh, mô hình, train, đánh giá và suy luận. |
-| `scripts/` | Các lệnh chạy từ dòng lệnh; hiện có `check_source.py`. |
-| `app/` | Demo tải/chụp ảnh và dự đoán bằng cùng pipeline suy luận. |
-| `tests/` | Kiểm tra mapping nhãn, chia tập và suy luận khi các phần đó được xây. |
-| `runs/`, `models/` | Nhật ký thí nghiệm và mô hình đã huấn luyện; file lớn không đưa lên Git. |
-| `reports/` | Báo cáo, bảng và hình phục vụ yêu cầu PDF. |
-| `docs/` | Kế hoạch, dữ liệu và hướng dẫn cộng tác. |
+| src/vehicle_classifier/ | Loader, tiền xử lý, mô hình, đánh giá và suy luận |
+| scripts/ | Lệnh chạy từ dòng lệnh |
+| app/ | Giao diện demo |
+| configs/ | Cấu hình dùng chung và mẫu cấu hình cục bộ |
+| data/ | Dữ liệu gốc, trung gian và manifest; ảnh không đưa vào Git |
+| tests/ | Kiểm thử không phụ thuộc dataset lớn |
+| models/, runs/ | Trọng số và kết quả chạy cục bộ; file sinh được Git bỏ qua |
+| docs/ | Tài liệu kỹ thuật cần để triển khai và tái tạo |
 
-## Cách cộng tác
-
-Đọc [`CONTRIBUTING.md`](CONTRIBUTING.md) trước khi nhận việc. [GitHub Issues](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues) là nơi giao task và ghi tiêu chí hoàn thành; mỗi thay đổi của repo đi qua branch, Pull Request, kiểm thử và review trước khi vào `main`. `docs/PROJECT_PLAN.md` đối chiếu yêu cầu đồ án, còn trạng thái task nằm trong Issues/Project. Mọi quyết định thay nhãn, loại ảnh hoặc đổi split phải được ghi lại trong manifest/bảng rà soát và cập nhật tài liệu dữ liệu. Không sửa ảnh nguồn trực tiếp.
+Hiện repo có khung mã, script kiểm tra nguồn và CI. Loader, mô hình, demo và manifest bốn nhãn nằm trong các Issues chưa hoàn thành. Quy trình branch, PR và review: [CONTRIBUTING.md](CONTRIBUTING.md).

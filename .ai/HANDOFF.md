@@ -1,7 +1,5 @@
-# Bàn giao cho chat Codex tiếp theo
+# Bàn giao
 
-Checkpoint: 2026-12-11, trong lượt người dùng đã cho phép thiết lập và cập nhật GitHub. Chi tiết đã xác minh ở `STATE.md`.
+Đang triển khai yêu cầu hoàn tất phần TV1 có thể làm và cập nhật GitHub. Người dùng đã duyệt commit/push và bàn giao; TV2 = Quân (`quanpt090706`), TV3 = Thư (`UThuu`). Issue đã gán đúng người; PR hạ tầng yêu cầu Thư review, PR kiểm định ảnh yêu cầu Quân review. Quy tắc vẫn yêu cầu reviewer khác tác giả trước khi merge `main`.
 
-**Điểm dừng tại checkpoint:** `main` trên GitHub đã có commit khởi tạo `ccdd85c`, CI `python-checks` xanh; Issues #1–#18 đã tạo, #2/#18 gán chủ repo. Repo mới chỉ có một collaborator. Project board chưa tạo vì credential Git thiếu scope `project`; đăng nhập bổ sung đã được dừng sau khi người dùng hỏi rõ lý do. Kiểm tra trạng thái remote mới nhất trước khi làm tiếp.
-
-**Việc cần xác minh khi tiếp tục:** kiểm tra commit/CI mới nhất trên `main`, cấu hình bảo vệ nhánh qua GitHub API và trạng thái Issues. Task nhóm đầu tiên: #2 mời thành viên và #3 audit ảnh bốn lớp; #4–#6 phải xong trước training chính thức. #18 theo dõi việc tạo Project board khi có quyền `project`. Không tải lại dữ liệu hay tự gộp `taxi`/`minibus`. Sau lượt thiết lập đã được người dùng cho phép này, mọi thay đổi Git/GitHub tiếp theo cần người dùng duyệt trước.
+Tiếp tục: xuất bản hướng dẫn dữ liệu/bản đồ bước trên nhánh hạ tầng; đồng bộ các nhánh kiểm định và chính sách nhãn để reviewer có thể chạy cùng cấu trúc repo. Chuẩn bị phần công cụ tạo manifest có thể kiểm thử khi chưa có bảng duyệt thật, ghi rõ phần chưa đủ dữ liệu. Không chốt chính sách nhãn, số ảnh sạch hoặc kết quả train khi chưa có đầu vào tương ứng.
