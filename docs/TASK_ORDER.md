@@ -2,7 +2,7 @@
 
 Tên `Bước 01` đến `Bước 11` là thứ tự của backlog mã. Số `#` do GitHub cấp khi tạo Issue/PR, dùng để mở liên kết và không đổi theo thứ tự bước. Trạng thái hoàn thành, review và phụ thuộc mới nhất phải xem trong Issue/PR. Các việc đã đủ đầu vào có thể làm song song.
 
-Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt090706`); TV3 là Thư (`UThuu`). Gán Issue bằng trường **Assignees**, yêu cầu review ở trường **Reviewers** của PR. Bàn giao gồm đầu ra, lệnh chạy/test và phần còn chờ trong chính Issue/PR; nhắc đúng tài khoản khi cần người đó hành động.
+Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt090706`); TV3 là Thư (`UThuu`). Gán Issue bằng trường **Assignees**. Người dùng duyệt PR; chỉ mời góp ý kỹ thuật khi cần. Bàn giao gồm đầu ra, lệnh chạy/test và phần còn chờ trong chính Issue/PR; nhắc đúng tài khoản khi cần người đó hành động.
 
 | Bước và tên việc | Issue | Phụ trách | Chờ bước |
 | --- | --- | --- | --- |
@@ -19,3 +19,5 @@ Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt0907
 | 11 — Tích hợp và kiểm thử demo hoàn chỉnh | [#13](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/13) | TV3 | 07, 10 |
 
 [Hạ tầng [TV1]: Dọn repo mã nguồn để nhóm cùng phát triển](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/19) là việc riêng để chuẩn bị môi trường cộng tác. Issue GitHub `#2` cũ đã bị xóa; **Bước 02** là Issue `#4` của TV2.
+
+Quân bắt đầu Bước 02 từ nhánh kiểm định ảnh đã push; Thư chuẩn bị Bước 05 (hợp đồng/mock), sau đó phát triển giao diện theo mock. Dùng nhánh phụ thuộc để chuẩn bị song song, ghi base branch trong PR và đồng bộ về main trước merge; dữ liệu thật/split cuối vẫn chờ kết quả rà.
