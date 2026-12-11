@@ -9,3 +9,4 @@
 - `.ai/`: bộ nhớ dự án; `.agents/skills/checkpoint/` và `.agents/skills/resume/`: quy trình cập nhật/khôi phục ngữ cảnh.
 - `D:/xulyanh_final` là khung repo đồ án hiện có, chứa `README.md`, `CONTRIBUTING.md`, `pyproject.toml`, `.gitignore`, `configs/`, `data/`, `docs/`, `src/vehicle_classifier/`, `scripts/`, `tests/`, `app/`, `models/`, `runs/`, `reports/`. `docs/PROJECT_PLAN.md` đối chiếu yêu cầu PDF; `docs/DATA.md` ghi kiểm định dữ liệu.
 - `.github/ISSUE_TEMPLATE/task.yml` và `.github/pull_request_template.md` giữ mẫu giao việc/review; `.github/workflows/ci.yml` kiểm tra Python trên PR và `main` mà không cần dataset. `tests/test_check_source.py` kiểm tra script metadata bằng fixture. Chỉ mục Issues nằm trong `docs/PROJECT_PLAN.md`.
+- `scripts/audit_vehicle10.py`: giải mã bốn lớp ứng viên; `tests/test_audit_vehicle10.py` dùng ảnh fixture thật. Kết quả cục bộ ở `runs/data-audit/`, được Git bỏ qua; tổng hợp kiểm chứng ở `docs/DATA.md`.
