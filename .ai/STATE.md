@@ -33,3 +33,5 @@ Rà mã tái hiện rồi sửa: audit không còn báo thành công khi không 
 ## Điều chỉnh readiness trên GitHub
 
 Người dùng thấy mọi việc hiện Blocked do quan hệ dependencies/blocked_by còn trỏ Issue mở. Đã bỏ quan hệ Bước 02 → Bước 01 vì kiểm định đã bàn giao trên branch; bỏ chặn Bước 05 → Bước 03 cho phần viết hợp đồng/mock. Hai Issue gắn status:ready, body ghi rõ bắt đầu ngay và phần cần chốt sau. Các việc cần manifest/model/test thật vẫn giữ phụ thuộc. docs/TASK_ORDER.md và AGENTS.md phân biệt đầu vào để hoàn tất với điều kiện bắt đầu.
+
+Bổ sung readiness: Bước 06 — Xây loader, resize, normalize và augmentation đã có schema/fixture từ PR manifest nên bỏ Blocked by và gắn status:ready. Quân ưu tiên Bước 02 rồi viết loader; điều kiện chạy thật vẫn cần manifest/policy. Bước 09/10/11 còn chờ model/kết quả/giao diện thật, giữ phụ thuộc; chưa có baseline để so sánh hoặc tích hợp.

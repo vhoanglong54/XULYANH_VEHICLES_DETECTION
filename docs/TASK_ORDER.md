@@ -11,7 +11,7 @@ Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt0907
 | 03 — Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng | [#5](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/5) | TV1 | 02 |
 | 04 — Tạo manifest sạch và chia train/validation/test | [#6](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/6) | TV1 | 01, 02, 03 |
 | 05 — Chốt hợp đồng dự đoán chung cho Model và App | [#11](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/11) | TV3 | 03 để chốt mapping; viết hợp đồng/mock ngay |
-| 06 — Xây loader, resize, normalize và augmentation | [#7](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/7) | TV2 | 04 |
+| 06 — Xây loader, resize, normalize và augmentation | [#7](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/7) | TV2 | Viết mã/fixture ngay từ schema; chờ 04 để chạy thật |
 | 07 — Xây giao diện chọn ảnh và xem dự đoán | [#12](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/12) | TV3 | 05 |
 | 08 — Huấn luyện mô hình đầu tiên và viết suy luận | [#8](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/8) | TV1 | 05, 06 |
 | 09 — So sánh mô hình và cách tiền xử lý | [#9](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/9) | TV2 | 08 |
@@ -22,4 +22,4 @@ Phân công đã xác nhận: TV1 là `vhoanglong54`; TV2 là Quân (`quanpt0907
 
 Quân bắt đầu Bước 02 từ nhánh kiểm định ảnh đã push; Thư chuẩn bị Bước 05 (hợp đồng/mock), sau đó phát triển giao diện theo mock. Dùng nhánh phụ thuộc để chuẩn bị song song, ghi base branch trong PR và đồng bộ về main trước merge; dữ liệu thật/split cuối vẫn chờ kết quả rà.
 
-GitHub **Blocked by** biểu diễn chặn thực tế của công việc. Không dùng nó chỉ để ghi thứ tự tham khảo nếu thành viên đã có đầu vào hoặc có thể bắt đầu phần được giao bằng mock. Bước 02 và Bước 05 đã bỏ quan hệ chặn lúc bắt đầu, gắn `status:ready`; các điều kiện chốt cuối vẫn ghi rõ trong Issue và bảng này. Bước 06/09/10/11 vẫn cần manifest/model/kết quả thật để hoàn tất; có thể chuẩn bị fixture trước nhưng chưa coi là kết quả chạy thật.
+GitHub **Blocked by** biểu diễn chặn thực tế của công việc. Không dùng nó chỉ để ghi thứ tự tham khảo nếu thành viên đã có đầu vào hoặc có thể bắt đầu phần được giao bằng mock. Bước 02, Bước 05 và Bước 06 đã bỏ quan hệ chặn lúc bắt đầu, gắn `status:ready`; các điều kiện chốt cuối vẫn ghi rõ trong Issue và bảng này. Quân ưu tiên Bước 02, sau đó viết loader/fixture từ schema đã có; chạy loader trên dữ liệu thật còn chờ Bước 04. Bước 09/10/11 vẫn cần model/kết quả thật để hoàn tất; có thể chuẩn bị script trước nhưng chưa coi là kết quả chạy thật.
