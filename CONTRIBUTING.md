@@ -4,7 +4,7 @@ Repo dùng GitHub Flow. Mỗi thay đổi có Issue, branch riêng, PR vào main
 
 ## Một task
 
-1. Nhận Issue có tiêu đề `Bước NN/tổng [TVx]: tên việc` (hoặc `Hạ tầng [TVx]: tên việc`). `TVx` là owner; gán GitHub assignee khi có username. Kiểm tra reviewer khác owner, tiêu chí hoàn thành và quan hệ Blocked by. Số bước là thứ tự gợi ý; số `#` là ID GitHub, không phải thứ tự. Task độc lập có thể làm song song.
+1. Nhận Issue có tiêu đề `Bước NN [TVx]: tên việc` (hoặc `Hạ tầng [TVx]: tên việc`). Các bước hiện tại đánh số liên tục từ `01` đến `11`; đây là thứ tự phụ thuộc, không buộc task độc lập phải làm lần lượt. Số `#` là ID GitHub để mở liên kết, không phải số bước. Xem [thứ tự, phụ thuộc và tài khoản thành viên](docs/TASK_ORDER.md). `TVx` là owner; gán GitHub assignee tương ứng. Kiểm tra reviewer khác owner, tiêu chí hoàn thành và quan hệ Blocked by.
 2. Kiểm tra git status, cập nhật main, rồi tạo branch dạng feature/<issue>-<slug>, fix/<issue>-<slug>, docs/<issue>-<slug> hoặc chore/<issue>-<slug>.
 3. Chỉ sửa phạm vi của Issue. Chạy test liên quan và ghi lệnh, kết quả thực tế vào PR.
 4. Commit theo Conventional Commits, ví dụ feat(data): add manifest validator. Tiêu đề PR trùng tiêu đề Issue, gồm số bước và `[TVx]`; số PR do GitHub cấp riêng.

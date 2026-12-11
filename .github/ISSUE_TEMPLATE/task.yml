@@ -1,6 +1,6 @@
 name: Task triển khai
 description: Một thay đổi mã hoặc tài liệu kỹ thuật có thể review.
-title: "Bước <NN>/<tổng> [TVx]: "
+title: "Bước <NN> [TVx]: "
 body:
   - type: dropdown
     id: owner

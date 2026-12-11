@@ -2,7 +2,7 @@
 
 - detai.txt và YeuCau_DoAn_XuLyAnh.pdf: yêu cầu gốc.
 - Vehicle-10/vehicle-10/ và vehicle-10.zip: dữ liệu người dùng chuẩn bị, được Git bỏ qua. Không commit hoặc tải lại.
-- docs/DATA.md: kết quả kiểm kê nguồn và giới hạn xác minh.
+- docs/DATA.md: kết quả kiểm kê nguồn và giới hạn xác minh; docs/DATA_REVIEW_GUIDE.md: quy trình bàn giao rà trùng/nhãn cho TV2; docs/TASK_ORDER.md: bản đồ 11 bước và GitHub Issue.
 - src/vehicle_classifier/, scripts/, app/: mã xử lý và demo; tests/: kiểm thử.
 - configs/: cấu hình mẫu; data/: dữ liệu gốc, trung gian và manifest; models/, runs/: artifacts cục bộ được Git bỏ qua.
 - .github/: mẫu Issue/PR và CI; CONTRIBUTING.md: quy trình branch, review, merge và handoff.

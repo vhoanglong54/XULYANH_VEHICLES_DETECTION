@@ -2,7 +2,7 @@
 
 Phân loại loại xe nổi bật trong ảnh thành đúng bốn nhãn: xe máy, ô tô, xe tải, xe buýt. Đầu vào là ảnh hoặc ảnh crop chứa xe; đếm nhiều xe không thuộc pipeline phân loại hiện tại.
 
-Yêu cầu gốc: [đề tài](detai.txt) và [PDF học phần](YeuCau_DoAn_XuLyAnh.pdf). Task và thứ tự thực hiện nằm trong [GitHub Issues](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues).
+Yêu cầu gốc: [đề tài](detai.txt) và [PDF học phần](YeuCau_DoAn_XuLyAnh.pdf). [Bản đồ 11 bước](docs/TASK_ORDER.md) nối tên việc, người phụ trách, phụ thuộc và GitHub Issue; trạng thái mới nhất nằm trong các Issue/PR.
 
 ## Thiết lập
 
@@ -16,7 +16,7 @@ python scripts/check_source.py --root Vehicle-10/vehicle-10
 python -m pytest -q
 ~~~
 
-Script hiện có kiểm tra metadata, đường dẫn và kích thước file; chưa giải mã hoặc rà nhãn toàn bộ ảnh. Kết quả kiểm kê và giới hạn nằm trong [docs/DATA.md](docs/DATA.md). Cấu hình đường dẫn mẫu: configs/data.example.toml.
+Script hiện có kiểm tra metadata, đường dẫn và kích thước file; chưa giải mã hoặc rà nhãn toàn bộ ảnh. Kết quả kiểm kê và giới hạn nằm trong [docs/DATA.md](docs/DATA.md); [hướng dẫn rà dữ liệu cho TV2](docs/DATA_REVIEW_GUIDE.md) mô tả đầu ra của bước rà trùng và nhãn. Cấu hình đường dẫn mẫu: configs/data.example.toml.
 
 ## Cấu trúc
 

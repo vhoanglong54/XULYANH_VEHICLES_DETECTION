@@ -1,7 +1,7 @@
 # Quy tắc làm việc trong workspace
 
 - Giao tiếp với người dùng bằng tiếng Việt.
-- Khi báo tiến độ hoặc bàn giao, gọi Issue bằng tên đầy đủ (ví dụ `Bước 01/11 [TV1]: Kiểm kê nguồn và kiểm định ảnh Vehicle-10`), có thể kèm số Issue để tra cứu; không chỉ dùng `#3`, `#4` nếu người dùng phải tự đoán tên việc.
+- Khi báo tiến độ hoặc bàn giao, gọi Issue bằng tên đầy đủ (ví dụ `Bước 01 [TV1]: Kiểm kê nguồn và kiểm định ảnh Vehicle-10`), có thể kèm số Issue để tra cứu; không chỉ dùng `#3`, `#4` nếu người dùng phải tự đoán tên việc. `Bước 01` đến `Bước 11` là thứ tự công việc; số `#` là ID GitHub, không dùng làm thứ tự.
 - Repo chỉ quản lý mã nguồn, cấu hình, kiểm thử, tài liệu kỹ thuật và checkpoint AI; công việc viết báo cáo khoa học nằm ngoài repo. Giữ PDF và detai.txt làm nguồn yêu cầu cho phần mã.
 - Khi tiếp tục từ phiên trước, đọc `.ai/STATE.md` và `.ai/HANDOFF.md` trước; kiểm tra trạng thái thực tế của các đường dẫn liên quan rồi mới hành động.
 - Chỉ đọc tài liệu liên quan đến nhiệm vụ: `.ai/PROJECT.md` cho yêu cầu bền vững, `.ai/DECISIONS.md` cho quyết định, `.ai/REPO_MAP.md` để tìm file. Tài liệu gốc `YeuCau_DoAn_XuLyAnh.pdf` và `detai.txt` có ưu tiên cao hơn bộ nhớ nếu có mâu thuẫn.
