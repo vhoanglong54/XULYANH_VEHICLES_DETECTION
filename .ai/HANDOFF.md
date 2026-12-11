@@ -2,6 +2,6 @@
 
 Checkpoint: 2026-12-11, trong lượt người dùng đã cho phép thiết lập và cập nhật GitHub. Chi tiết đã xác minh ở `STATE.md`.
 
-**Điểm dừng hiện tại:** 17 Issues và nhãn đã tạo trên GitHub; file workflow/handoff/CI/test đã chuẩn bị cục bộ trên `main` chưa có commit tại thời điểm checkpoint. Ba test fixture chạy xanh. Repo GitHub công khai và mới, chỉ có chủ repo là collaborator. Project board chưa tạo vì token thiếu `project`; đăng nhập GitHub CLI đang chờ người dùng cấp quyền.
+**Điểm dừng tại checkpoint:** `main` trên GitHub đã có commit khởi tạo `ccdd85c`, CI `python-checks` xanh; Issues #1–#18 đã tạo, #2/#18 gán chủ repo. Repo mới chỉ có một collaborator. Project board chưa tạo vì credential Git thiếu scope `project`; đăng nhập bổ sung đã được dừng sau khi người dùng hỏi rõ lý do. Kiểm tra trạng thái remote mới nhất trước khi làm tiếp.
 
-**Tiếp tục trong lượt này:** kiểm tra stage, commit/push khởi tạo, xác minh CI, tạo Project nếu có scope, rồi cấu hình bảo vệ `main` phù hợp với reviewer khả dụng. Cập nhật checkpoint sau khi xác minh remote. Task nhóm đầu tiên: #2 mời thành viên và #3 audit ảnh bốn lớp; #4–#6 phải xong trước training chính thức. Không tải lại dữ liệu hay tự gộp `taxi`/`minibus`.
+**Việc cần xác minh khi tiếp tục:** kiểm tra commit/CI mới nhất trên `main`, cấu hình bảo vệ nhánh qua GitHub API và trạng thái Issues. Task nhóm đầu tiên: #2 mời thành viên và #3 audit ảnh bốn lớp; #4–#6 phải xong trước training chính thức. #18 theo dõi việc tạo Project board khi có quyền `project`. Không tải lại dữ liệu hay tự gộp `taxi`/`minibus`. Sau lượt thiết lập đã được người dùng cho phép này, mọi thay đổi Git/GitHub tiếp theo cần người dùng duyệt trước.
