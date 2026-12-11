@@ -1,6 +1,6 @@
 # Hướng dẫn TV2 rà ảnh trùng và nhãn nghi vấn
 
-Tài liệu bàn giao cho [Bước 02 [TV2]: Rà ảnh trùng, gần trùng và nhãn nghi vấn](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/4). TV2 viết mã, tạo bảng quyết định và PR; TV1 review. Kết quả được [Bước 03 [TV1]: Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/5) và [Bước 04 [TV1]: Tạo manifest sạch và chia train/validation/test](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/6) dùng tiếp. Tài liệu này là quy trình rà, chưa phải quyết định loại hoặc đổi nhãn cho một ảnh cụ thể.
+Tài liệu bàn giao cho [Bước 02 [TV2]: Rà ảnh trùng, gần trùng và nhãn nghi vấn](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/4). Quân (TV2) viết mã, tạo bảng quyết định và PR; người dùng duyệt PR, TV1 hỗ trợ đối chiếu kỹ thuật. Kết quả được [Bước 03 [TV1]: Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/5) và [Bước 04 [TV1]: Tạo manifest sạch và chia train/validation/test](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues/6) dùng tiếp. Tài liệu này là quy trình rà, chưa phải quyết định loại hoặc đổi nhãn cho một ảnh cụ thể.
 
 ## Đầu vào và chuẩn bị
 
@@ -18,7 +18,7 @@ Tài liệu bàn giao cho [Bước 02 [TV2]: Rà ảnh trùng, gần trùng và 
 ## Rà nhãn và ảnh khó
 
 - Kiểm mọi cặp trùng khác nhãn, ảnh nhiều loại xe, xe bị che/cắt nhiều, hình không rõ loại xe, ba ảnh PNG mang đuôi JPG và các trường hợp nghi sai nhãn. Lấy thêm mẫu theo từng lớp bằng seed/phương pháp được ghi lại; công bố số ảnh đã xem trực quan theo lớp. Không ghi “đã rà toàn bộ nhãn” nếu chỉ xem mẫu hoặc danh sách nghi vấn.
-- Với mỗi ảnh cần quyết định, ghi `path`, `source_split`, `original_label`, `proposed_label`, `decision`, `reason`, `evidence`, `reviewer` và `review_status`. `decision` dùng `keep`, `exclude`, `relabel` hoặc `needs_review`; `proposed_label` phải để trống nếu chưa có kết luận. Không tự gộp `taxi`/`minibus` hoặc thay đổi bốn nhãn của đề tài. Ảnh loại/đổi nhãn cần reviewer xác nhận trong PR trước khi Bước 03 chốt chính sách.
+- Với mỗi ảnh cần quyết định, ghi `path`, `source_split`, `original_label`, `proposed_label`, `decision`, `reason`, `evidence`, `reviewer` và `review_status`. `decision` dùng `keep`, `exclude`, `relabel` hoặc `needs_review`; `proposed_label` phải để trống nếu chưa có kết luận. Không tự gộp `taxi`/`minibus` hoặc thay đổi bốn nhãn của đề tài. Ảnh loại/đổi nhãn cần người dùng xác nhận cùng PR trước khi Bước 03 chốt chính sách.
 - Ba PNG đội đuôi JPG được giải mã thành công; giữ nguyên nguồn và ghi quyết định riêng cho từng path. Loader có thể đọc theo nội dung thật nếu chính sách được duyệt; không đổi đuôi file nguồn để “sửa” dữ liệu.
 
 ## Bảng bàn giao và kiểm tra
@@ -29,5 +29,7 @@ Tài liệu bàn giao cho [Bước 02 [TV2]: Rà ảnh trùng, gần trùng và 
 | --- | --- | --- |
 | `duplicate_pairs.csv` | `path_a,path_b,kind,metric,distance,review_decision,group_id,evidence,reviewer,review_status` | `kind` là `exact` hoặc `near`; khoảng cách rỗng cho cặp trùng byte. |
 | `label_decisions.csv` | `path,source_split,original_label,proposed_label,decision,reason,evidence,reviewer,review_status` | Một hàng cho mỗi ngoại lệ hoặc ảnh đã thay đổi quyết định. |
+
+Trường `reviewer` ghi người dùng hoặc người kiểm tra được chỉ định; quyết định dữ liệu có thể duyệt chung trong PR, không thêm một vòng ký riêng.
 
 Script phải kiểm tra path tồn tại trong metadata, không trùng hàng, `group_id` nhất quán cho cặp đã xác nhận, nhãn chỉ thuộc bốn lớp, và mọi quyết định `exclude`/`relabel` có lý do cùng reviewer. Test dùng fixture ảnh nhỏ để chứng minh hash, nhóm, xuất CSV và trường hợp khác nhãn; không tải dataset trong CI. PR ghi tổng ứng viên, số cặp trùng byte/gần trùng đã xem, số ảnh nghi nhãn theo lớp, số `keep/exclude/relabel/needs_review`, giới hạn rà thủ công và lệnh chạy thật. Bước 03/04 chỉ sử dụng bảng đã review; số ảnh sạch và split cuối chưa được chốt ở bước này.
