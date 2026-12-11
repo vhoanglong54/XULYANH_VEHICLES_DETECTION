@@ -7,4 +7,4 @@
 - configs/: cấu hình mẫu; data/: dữ liệu gốc, trung gian và manifest; models/, runs/: artifacts cục bộ được Git bỏ qua.
 - .github/: mẫu Issue/PR và CI; CONTRIBUTING.md: quy trình branch, review, merge và handoff.
 - .ai/: checkpoint AI; .agents/skills/checkpoint và resume: quy trình cập nhật/khôi phục.
-- GitHub Issues #2–#13: backlog mã nguồn, với quan hệ Blocked by. #19 theo dõi đợt thu gọn repo; #14–#18 đã đóng ngoài phạm vi.
+- GitHub Issues #3–#13: 11 bước kỹ thuật, ghi owner `[TVx]` và phụ thuộc; #19 theo dõi việc dọn repo hạ tầng. Issue/PR là nguồn trạng thái task.

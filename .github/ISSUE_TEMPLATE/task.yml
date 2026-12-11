@@ -1,7 +1,24 @@
 name: Task triển khai
 description: Một thay đổi mã hoặc tài liệu kỹ thuật có thể review.
-title: "Bước <số>: "
+title: "Bước <NN>/<tổng> [TVx]: "
 body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Người phụ trách
+      options:
+        - TV1
+        - TV2
+        - TV3
+    validations:
+      required: true
+  - type: input
+    id: reviewer
+    attributes:
+      label: Người review
+      description: Khác người phụ trách và tác giả PR.
+    validations:
+      required: true
   - type: textarea
     id: goal
     attributes:

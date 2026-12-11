@@ -1,5 +1,5 @@
 # Bàn giao
 
-Checkpoint 2026-12-11: đang ở branch chore/19-source-only-repo-cleanup. PR #20 (Bước 2) và PR #21 (Bước 3) đều mở, CI xanh, chưa merge. Issues đang mở được đổi sang tên `Bước N`; quan hệ Blocked by vẫn quyết định task nào có thể chạy song song. Kiểm tra lại head PR, CI và Git trước khi tiếp tục.
+Checkpoint 2026-12-11: backlog 11 bước đã gắn `[TVx]` trong tiêu đề Issue và PR liên quan. Chi tiết task ở GitHub Issues; quyết định phân công bền vững ở `.ai/DECISIONS.md`. Mẫu Issue và CONTRIBUTING đang được cập nhật trên branch `chore/19-source-only-repo-cleanup`; kiểm tra lại remote/head PR khi tiếp tục.
 
-Tiếp theo: người dùng mời hai thành viên ở Bước 1 (#2); một reviewer khác tác giả duyệt PR #20, rồi squash merge. Sau đó đồng bộ branch PR #21 với main, xử lý conflict nếu có, chạy CI và review/merge PR #21. Bước 4 (#4) là task triển khai kế tiếp. Không tải lại dữ liệu hoặc gộp taxi/minibus. Cập nhật Git/GitHub ở lượt sau cần người dùng duyệt phạm vi.
+Tiếp theo: TV3 review PR #20; TV1 chỉ squash merge sau approval và CI xanh. Sau đó đồng bộ PR #21 với `main`, chạy CI, TV2 review rồi mới merge. TV2 bắt đầu #4 sau khi #3 đã vào `main`; bàn giao kiểm tra sơ bộ nằm trong comment #4 và `runs/data-audit/` cục bộ, chưa phải kết quả đã review. Chưa có username TV2/TV3 để gán GitHub assignee. Không tải lại hoặc sửa dữ liệu nguồn.
