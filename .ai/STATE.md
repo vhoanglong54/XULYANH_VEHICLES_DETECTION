@@ -1,26 +1,31 @@
-# Trạng thái hiện tại
+# Trạng thái kiểm chứng
 
-Cập nhật: 2026-12-11. Đây là snapshot; phiên sau cần kiểm tra lại filesystem thực tế.
+Cập nhật 2026-12-11; trạng thái mới nhất nằm trong GitHub Issue/PR.
 
-## Đã xác minh trực tiếp
+## Quy trình và phân công
 
-- Đã đọc lại `AGENTS.md`, `YeuCau_DoAn_XuLyAnh.pdf` (3 trang) và `detai.txt`. Bài toán chính là classification đúng bốn nhãn xe máy, ô tô, xe tải, xe buýt; PDF cho phép nguồn dữ liệu tự chọn/bổ sung nếu mô tả nguồn và quy trình.
-- `vehicle-10.zip` có 36.019 entry: 36.006 ảnh, 2 JSON metadata, 11 thư mục. `Vehicle-10/vehicle-10/` có đủ 36.006 ảnh thuộc 10 thư mục; mọi path trong `train_meta.json` (28.804) và `valid_meta.json` (7.202) đều tồn tại, không dư/thiếu, không rỗng, nhãn số khớp tên thư mục và kích thước từng file khớp ZIP. Train/valid không trùng đường dẫn. Ảnh có 35.976 JPG, 17 JPEG, 13 PNG (không phân biệt hoa thường).
-- Bốn thư mục cần cho đề tài: `motorcycle` 4.438, `car` 8.540, `truck` 3.714, `bus` 4.064, tổng 20.756 mục metadata (train 16.604, valid 4.152). Vehicle-10 chưa có test độc lập. README ghi 30.006 trong đoạn văn, nhưng bảng lớp/metadata/file thực tế là 36.006.
-- Từ CRC+kích thước ZIP và xác nhận SHA-256 trên 12 ảnh: 6 cặp ảnh trùng byte trong 10 lớp, gồm 3 cặp nằm ở cả train và valid. Trong bốn lớp cần dùng có 5 cặp, trong đó 2 cặp `motorcycle` vượt qua train/valid. Chưa kiểm tra ảnh gần trùng trên toàn tập.
-- Dùng PIL `verify()` cho mẫu cố định 48 ảnh thuộc bốn lớp chính, `taxi`, `minibus` (8/lớp): không thấy ảnh lỗi trong mẫu. Xem trực quan một số ảnh: `minibus/003300_01.jpg` trông là xe tải; `bus/001169_09.jpg` trông là xe nhà lưu động. Đây là dấu hiệu nhiễu nhãn, chưa phải đo tỉ lệ nhiễu toàn tập.
-- Nhiều tên dạng `NNNNNN_NN` cùng tiền tố xuất hiện ở hai split; vài cặp xem trực quan là ảnh các xe khác nhau. Không dùng tiền tố số này làm nhóm chống leakage khi chưa có bằng chứng nguồn/scene.
-- `archive.zip` và `archive/data/` từng được ghi nhận trong checkpoint cũ nhưng hiện đều không tồn tại tại workspace. `Vehicle-10/vehicle-10/` vẫn là untracked trong repo Git `Vehicle-10/`.
-- Workspace `D:/xulyanh_final` có khung repo cục bộ: `README.md`, `CONTRIBUTING.md`, `.gitignore`, `pyproject.toml`, `configs/`, `data/`, `docs/`, `src/vehicle_classifier/`, `scripts/check_source.py`, `tests/`, `app/`, `models/`, `runs/`, `reports/` và thư mục `.git`. Kiểm tra bằng liệt kê đường dẫn và đọc file cấu hình ngày 2026-12-11; sau đó đã bổ sung `.github/` cho quy trình cộng tác.
-- `pyproject.toml` hiện chưa khai báo runtime dependency; test mới tập trung vào script kiểm tra cấu trúc nguồn, chưa có test pipeline/mô hình. GitHub Project chưa được thiết lập tại checkpoint này.
-- Trong lượt thiết lập repo này, đã đọc lại PDF 3 trang bằng `pypdf` và `detai.txt`: classification bốn nhãn, dữ liệu/split, mô hình, so sánh, đánh giá, demo và báo cáo đều có trong `docs/PROJECT_PLAN.md`. Repo GitHub `vhoanglong54/XULYANH_VEHICLES_DETECTION` được kiểm tra qua API: public, Issues bật, `main` mặc định, hiện chỉ có chủ repo là collaborator; `git ls-remote` chưa có ref khi kiểm tra ban đầu.
-- Đã tạo GitHub Issues [#1–#18](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/issues) và năm nhãn `area:*` qua API; Issues có vai trò đề xuất, phụ thuộc và tiêu chí nghiệm thu. #2 (mời thành viên) và #18 (Project board) gán cho chủ repo; chưa gán task chuyên môn vì tài khoản của hai người còn lại chưa có trong repo. `docs/PROJECT_PLAN.md` có chỉ mục Issue.
-- Đã thêm `CONTRIBUTING.md`, quy tắc handoff trong `AGENTS.md` và hai skill, mẫu Issue/PR, `.github/workflows/ci.yml` và ba test fixture nhỏ. Kiểm tra cục bộ: `python -X utf8 -m pytest -q` đạt 3/3; `compileall` đạt; YAML parse được. `git add --dry-run .` chỉ liệt kê code/tài liệu/PDF, không có ảnh, ZIP, weights hay repo nguồn.
-- Commit khởi tạo `ccdd85c4e03884aa380d118c1e29c69669066dd9` đã push lên `origin/main` và `git ls-remote` xác nhận hash khớp. GitHub Actions run [48732403445](https://github.com/vhoanglong54/XULYANH_VEHICLES_DETECTION/actions/runs/48732403445) hoàn tất `success`, check `python-checks`. Cấu hình merge repo đã kiểm tra qua API: chỉ cho squash merge và tự xóa head branch sau merge.
+- Người dùng yêu cầu triển khai phần TV1 có thể làm, commit/push, bàn giao và cập nhật Issue. Đã giao Quân (`quanpt090706`, TV2) các bước 02/06/09; Thư (`UThuu`, TV3) các bước 05/07/10/11 qua Assignees và bình luận @mention kèm đầu vào/đầu ra/lệnh/hướng dẫn trong từng Issue.
+- Quy trình mới: người dùng duyệt PR là đủ. Đã đặt GitHub required_approving_review_count=0, bỏ review request bắt buộc ở PR #20/#21; giữ PR, CI python-checks và bảo vệ main. Quyết định dữ liệu được duyệt chung cùng PR, không buộc Quân/Thư cùng ký. Không coi yêu cầu rút gọn quy trình là đã duyệt merge PR cụ thể.
+- Bản đồ và hướng dẫn đã push: docs/TASK_ORDER.md, docs/DATA_REVIEW_GUIDE.md. main vẫn f8be03d, các PR chưa merge. Issue hạ tầng và kiểm định ảnh gắn status:implemented (xong triển khai, chờ người dùng duyệt); các bước 03/04/08 gắn status:blocked do thiếu đầu vào thật.
 
-## Chưa xác minh / chưa thực hiện
+## Phần TV1 đã triển khai
 
-- Chưa đọc/giải mã toàn bộ 36.006 ảnh hay kiểm CRC toàn ZIP; phép kiểm hiện tại xác nhận sự đầy đủ về đường dẫn, số lượng và kích thước file, không chứng minh toàn bộ byte đều nguyên vẹn.
-- Chưa kiểm định nhãn quy mô lớn, ảnh gần trùng, nguồn gốc từng ảnh, quyền tái phân phối hay hiệu năng trên ảnh mới. Không tự gộp `taxi`/`minibus` vào bốn nhãn.
-- Chưa tạo manifest train/val/test, mô hình, ứng dụng hoạt động, kết quả đánh giá hoặc báo cáo. Ba test mới chỉ kiểm tra script cấu trúc metadata bằng fixture, không chứng minh chất lượng dữ liệu/mô hình.
-- Tại checkpoint này, branch protection chưa áp dụng; cần kiểm tra lại sau khi cập nhật. GitHub Project cần OAuth scope `project`; credential Git đang có chỉ gồm `gist, repo, workflow`. Người dùng chưa cấp quyền này; #18 giữ việc tạo Project. Không lưu token vào repo.
+- Hạ tầng — Dọn repo mã nguồn để nhóm cùng phát triển: PR #20, branch chore/19-source-only-repo-cleanup. Hướng dẫn, naming và phân công đã push; quy trình duyệt mới đã push. Kiểm thử 3/3; CI xanh trên head 3288f9c, trước commit checkpoint cuối.
+- Bước 01 — Kiểm kê nguồn và kiểm định ảnh Vehicle-10: PR #21, worktree D:/xulyanh_issue3. Mã đã đồng bộ hạ tầng, 6/6 test và CI đạt. Kiểm định 20.756 ảnh: tất cả giải mã được, 20.753 qua cổng, ba JPG chứa PNG. Lần chạy thật trước cho ba file kết quả trùng SHA-256; đợt này không quét lại ảnh khi chỉ đồng bộ tài liệu.
+- Bước 03 — Chốt bốn nhãn, quy tắc chọn ảnh và ảnh minh chứng: PR draft #22, worktree D:/xulyanh_issue5. Có mapping, chính sách nháp, CSV hash bốn ảnh, script xuất và test; 9/9 test, xuất lại bốn ảnh thật thành công, CI đạt. Còn thiếu bảng rà của Quân và người dùng chốt chính sách/số lượng. Không yêu cầu thêm approval của Quân/Thư.
+- Bước 04 — Tạo manifest sạch và chia train/validation/test: PR draft #23, worktree D:/xulyanh_issue6, branch feature/6-reviewed-manifest. Công cụ prepare/build/validate, tài liệu docs/MANIFEST.md, 35/35 test và CI đạt. Đã prepare metadata thật ra 20.756 hàng pending; build từ chối đúng với mã 2 và không tạo split chưa duyệt. Chưa có manifest thật vì cần kết quả bước 02/03. Kiểm nhóm/cặp trùng/hash/nhãn, seed, checksum khóa test; heuristic không đảm bảo tìm mọi cách chia khả thi.
+- Bước 08 — Huấn luyện mô hình đầu tiên và viết suy luận: chưa triển khai train thật, chờ loader của Quân (Bước 06) và hợp đồng của Thư (Bước 05). Chưa chốt framework/model; không tự tạo metric hoặc weights.
+
+## Dữ liệu và giới hạn
+
+Vehicle-10 do người dùng chuẩn bị: 36.006 ảnh nguồn, 20.756 ứng viên bốn lớp. Chưa gộp taxi/minibus, không sửa nguồn. Sơ bộ cục bộ có năm cặp trùng byte và 83 cặp ứng viên pHash ngoài cặp byte, trong đó 32 khác lớp; script/CSV ở runs/data-audit/ chưa được review, chưa phải quyết định loại/sửa. Quân đã được giao tái tạo công cụ và bảng quyết định trong Issue Bước 02.
+
+## Kiểm tra cuối giai đoạn
+
+Đã kiểm trực tiếp: PR #20/#21/#22/#23 đều có python-checks success trên head 3288f9c/b7e5d4c/dabd3c4/fd06869. Bốn worktree sạch, đã push. Cả bảy Issue TV2/TV3 đúng assignee; các bình luận bàn giao hiện hành đã sửa theo quy trình chỉ người dùng duyệt. PR #20/#21 không còn review request bắt buộc; #22/#23 vẫn draft vì thiếu dữ liệu thật. Checkpoint cuối chỉ cập nhật tài liệu trạng thái, không đổi mã.
+
+## Rà soát logic và yêu cầu lần cuối
+
+Ngày 2026-12-11 đọc trực tiếp ba trang PDF và detai.txt: pipeline classification bốn lớp và backlog bao phủ phần mã yêu cầu; mô hình huấn luyện, so sánh, đánh giá, demo và báo cáo khoa học vẫn chưa hoàn tất. docs/REQUIREMENTS_CHECK.md có ma trận yêu cầu/bằng chứng/việc thiếu và nguồn chính thức; docs/TV1_CODE_MAP.md chỉ vị trí mã theo branch/worktree. Đã lưu cách giao Issue cụ thể trong AGENTS.md và thêm trường đầu vào/cách bắt đầu, bàn giao vào mẫu Issue, không thêm vòng duyệt.
+
+Rà mã tái hiện rồi sửa: audit không còn báo thành công khi không có ứng viên, từ chối path alias có thể đếm ảnh hai lần và xử lý path dấu chấm bằng lỗi rõ ràng; validator manifest đối chiếu tỉ lệ thực tế với số ảnh. Nhánh kiểm định có 10 test đạt, chính sách nhãn 13 test đạt, nhánh manifest tổng hợp 40 test đạt. Đã kiểm 20.756 path metadata thật là canonical, không quét lại pixel khi thay đổi không ảnh hưởng ảnh hợp lệ. Kiểm 11 Issue có phụ thuộc hợp lệ, không vòng; mẫu Issue YAML và link nội bộ đạt. Các thay đổi được commit/push qua bốn PR hiện hữu; xác minh CI trên head cuối qua GitHub trước khi báo hoàn tất.

@@ -1,3 +1,3 @@
-# Lần chạy thí nghiệm
+# Kết quả chạy cục bộ
 
-Mỗi lần chạy lưu cấu hình, seed, phiên bản manifest, chỉ số từng epoch, biểu đồ và kết quả đánh giá. Kết quả sinh tự động được Git bỏ qua; bảng tổng hợp đã kiểm chứng được đưa vào `reports/`.
+Lưu cấu hình, seed, phiên bản manifest, log và kết quả đánh giá theo từng lần chạy. File sinh tự động được Git bỏ qua; PR ghi lệnh và chỉ số cần review.
